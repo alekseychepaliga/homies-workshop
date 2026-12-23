@@ -18,34 +18,39 @@
   /* ---------- Услуги ----------
      Скролл вниз сначала везёт фото открытой услуги влево, потом следующая услуга
      поднимается снизу, раскрывается и вытесняет её вверх. Заголовок «Послуги» стоит. */
-  const PUSH = .8; // сколько прокрутки занимает смена услуги, в её высотах
+  const PUSH = .8;  // сколько прокрутки занимает смена услуги, в её высотах
+  const HOLD = .3;  // сколько стоит на месте кнопка «Замовити…», прежде чем услуга уедет
   const items = [...root.querySelectorAll('.service')].map(el => ({
-    el, head: el.querySelector('.sub'), shots: el.querySelector('.service__shots'), cta: el.querySelector('.cta'),
-    photos: [...el.querySelectorAll('.service__shots img')],
+    el, copy: el.querySelector('.service__copy'), shots: el.querySelector('.service__shots'),
+    line: el.querySelector('.service__line'), order: el.querySelector('.order'),
+    photos: [...el.querySelector('.service__shots').children],
   }));
   root.classList.add('is-pinned');
 
-  let total = 0, top = 0, row = 0, inset = 0, clear = 0, s = 0, raf = 0;
+  let total = 0, top = 0, gap = 0, clear = 0, s = 0, raf = 0;
   const clamp = v => Math.min(1, Math.max(0, v));
 
   const draw = () => {
     // какая услуга открыта и на какую долю её уже вытеснили
     let cur = items.length - 1, x = 0, push = 0, left = s;
     for (const [i, it] of items.entries()) {
-      if (left <= it.travel || i === items.length - 1) { cur = i; x = Math.min(left, it.travel); break; }
-      left -= it.travel;
+      if (left <= it.travel + it.hold || i === items.length - 1) { cur = i; x = Math.min(left, it.travel); break; }
+      left -= it.travel + it.hold;
       if (left < it.h * PUSH) { cur = i; x = it.travel; push = left / (it.h * PUSH); break; }
       left -= it.h * PUSH;
     }
     let y = -items[cur].h * push;
     items.forEach((it, i) => {
-      const wait = clamp(i - cur - push); // 0 — открыта, 1 — ждёт своей очереди одной строкой
-      const h = i < cur ? 0 : it.h + (row - it.h) * wait;
+      const wait = clamp(i - cur - push); // 0 — открыта, 1 — ждёт очереди: видны заголовок и описание
+      const h = i < cur ? 0 : it.h + (it.row - it.h) * wait;
       it.el.style.visibility = i < cur ? 'hidden' : '';
-      it.cta.tabIndex = i === cur + Math.round(push) ? 0 : -1;
       if (i < cur) return;
-      it.el.style.transform = `translate3d(${inset * wait}px,${y}px,0)`;
-      it.el.style.clipPath = wait ? `inset(0 0 ${(it.h - it.line) * wait}px 0)` : ''; // в очереди виден только заголовок
+      it.el.style.transform = `translate3d(0,${y}px,0)`;
+      // фото раскрываются под описанием сверху вниз, черта под услугой отъезжает и гаснет
+      const shut = it.shots.offsetTop + it.shots.offsetHeight - h + 2 * gap * wait;
+      it.shots.style.clipPath = wait ? `inset(0 -9999px ${Math.max(0, shut)}px -9999px)` : '';
+      it.line.style.transform = `translate3d(0,${h - gap}px,0)`;
+      it.line.style.opacity = wait;
       const shift = i === cur ? x : 0;
       it.shots.style.transform = `translate3d(${-shift}px,0,0)`;
       // фото, уехавшие влево, гаснут раньше, чем поднимутся до заголовка «Послуги»
@@ -66,17 +71,18 @@
 
   const measure = () => {
     const wide = innerWidth >= 1200;
-    row = parseFloat(getComputedStyle(items[0].head).lineHeight) * 2.2;
-    inset = wide ? 13 * innerWidth / 1920 : 0;
+    gap = wide ? 42.5 * Math.min(innerWidth / 1920, innerHeight / 1080) : 20;
     clear = wide ? root.querySelector('.title .ch:last-child').getBoundingClientRect().right : 0;
     total = 0;
     items.forEach((it, i) => {
       it.h = it.el.offsetHeight;
-      it.line = it.head.offsetHeight;
+      it.row = it.copy.offsetTop + it.copy.offsetHeight + 2 * gap;
+      it.hold = it.h * HOLD;
+      it.from = total;
       const last = it.photos.at(-1), box = getComputedStyle(it.shots);
-      // последнее фото останавливается у правого поля
+      // кнопка «Замовити…» останавливается у правого поля
       it.travel = Math.max(0, last.offsetLeft + last.offsetWidth + parseFloat(box.paddingRight) - it.shots.clientWidth);
-      total += it.travel + (i < items.length - 1 ? it.h * PUSH : 0);
+      total += it.travel + it.hold + (i < items.length - 1 ? it.h * PUSH : 0);
     });
     top = Math.min(0, innerHeight - stage.offsetHeight);
     stage.style.top = top + 'px';
@@ -90,6 +96,11 @@
   document.fonts?.ready.then(measure);
   addEventListener('resize', measure);
   addEventListener('scroll', wake, { passive: true });
+
+  // С клавиатуры: подвезти кнопку «Замовити…», на которую перешли табом
+  items.forEach(it => it.order.addEventListener('focus', () => {
+    if (it.order.matches(':focus-visible')) scrollTo({ top: scrollY + pin.getBoundingClientRect().top - top + it.from + it.travel + 1 });
+  }));
 
   /* ---------- Появление: как на первых двух экранах ---------- */
   document.addEventListener('homies:go', () => {

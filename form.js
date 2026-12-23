@@ -14,7 +14,8 @@
   [...form.children].forEach((el, i) => el.style.setProperty('--n', i));
 
   /* ---------- Открытие и закрытие ---------- */
-  const open = () => {
+  const open = e => {
+    form.elements.service.value = e.currentTarget.dataset.service || ''; // какую услугу заказывают
     form.hidden = false;
     done.hidden = true;
     status.hidden = true;
