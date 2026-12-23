@@ -4,6 +4,15 @@
   const stage = about.querySelector('.about__stage');
   const shots = about.querySelector('.shots');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Цвет на телефоне: горит одно фото — от первого в начале пути до последнего в конце */
+  const photos = [...shots.children];
+  const light = p => {
+    const on = Math.round(Math.min(1, Math.max(0, p)) * (photos.length - 1));
+    photos.forEach((img, i) => img.classList.toggle('is-lit', i === on));
+  };
+  light(0);
+  if (calm) shots.addEventListener('scroll', () => light(shots.scrollLeft / (shots.scrollWidth - shots.clientWidth)), { passive: true });
   if (calm) return; // фото листаются пальцем, цифры сразу готовые
 
   /* ---------- Фото: скролл вниз везёт ленту влево ----------
@@ -12,7 +21,10 @@
   about.classList.add('is-pinned');
 
   const target = () => Math.min(travel, Math.max(0, top - pin.getBoundingClientRect().top));
-  const draw = () => { shots.style.transform = `translate3d(${-x}px,0,0)`; };
+  const draw = () => {
+    shots.style.transform = `translate3d(${-x}px,0,0)`;
+    light(travel ? x / travel : 0);
+  };
   const step = () => {
     const to = target();
     x += (to - x) * .18; // лёгкая инерция, чтобы колесо мыши не дёргало ленту
@@ -70,7 +82,7 @@
   };
 
   /* ---------- Появление: ждём, пока уйдёт прелоадер ---------- */
-  [...shots.children].forEach((img, i) => img.style.setProperty('--n', i));
+  photos.forEach((img, i) => img.style.setProperty('--n', i));
   document.addEventListener('homies:go', () => {
     const once = (els, threshold, run) => {
       const io = new IntersectionObserver(entries => entries.forEach(e => {
