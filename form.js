@@ -1,0 +1,155 @@
+(() => {
+  const MAX_PHOTOS = 6;
+  const MAX_MB = 15;
+  const PHONE = '<a href="tel:+380681818979">+380 (68) 18-18-979</a>';
+
+  const modal = document.getElementById('calc');
+  const form = modal.querySelector('.form');
+  const done = modal.querySelector('.done');
+  const status = form.querySelector('.form__status');
+  const submit = form.querySelector('.form__submit');
+  const { name, phone } = form.elements;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  [...form.children].forEach((el, i) => el.style.setProperty('--n', i));
+
+  /* ---------- Открытие и закрытие ---------- */
+  const open = () => {
+    form.hidden = false;
+    done.hidden = true;
+    status.hidden = true;
+    modal.showModal();
+    modal.scrollTop = 0;
+    document.documentElement.classList.add('modal-open');
+  };
+  const close = () => {
+    if (!modal.open || modal.classList.contains('is-closing')) return;
+    if (calm.matches) return modal.close();
+    modal.classList.add('is-closing');
+    setTimeout(() => modal.close(), 220);
+  };
+  document.querySelectorAll('[data-open="calc"]').forEach(b => b.addEventListener('click', open));
+  modal.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+  modal.addEventListener('pointerdown', e => e.target === modal && close()); // клик по фону
+  modal.addEventListener('cancel', e => { if (e.target === modal) { e.preventDefault(); close(); } });
+  modal.addEventListener('close', () => {
+    modal.classList.remove('is-closing');
+    document.documentElement.classList.remove('modal-open');
+  });
+
+  /* ---------- Телефон: 0681234567 → +380 68 123 45 67 ---------- */
+  const digits = s => s.replace(/\D/g, '');
+  const isForeign = s => /^\s*\+(?!3?8?0?$|380)/.test(s.replace(/[\s()-]/g, ''));
+  const formatPhone = s => {
+    if (isForeign(s)) return s;
+    const d = digits(s).replace(/^(380|80|0)/, '').slice(0, 9);
+    if (!d) return s;
+    return ['+380', d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7)].filter(Boolean).join(' ');
+  };
+  phone.addEventListener('input', e => {
+    const typing = !e.inputType?.startsWith('delete');
+    if (typing && phone.selectionStart === phone.value.length) phone.value = formatPhone(phone.value);
+  });
+  phone.addEventListener('blur', () => { phone.value = formatPhone(phone.value); });
+
+  /* ---------- Проверка ---------- */
+  const rules = [
+    [name, () => name.value.trim().length > 1],
+    [phone, () => isForeign(phone.value) ? digits(phone.value).length >= 10 : digits(formatPhone(phone.value)).length === 12],
+  ];
+  const mark = (input, ok) => {
+    input.setAttribute('aria-invalid', !ok);
+    document.getElementById(input.getAttribute('aria-describedby')).hidden = ok;
+    return ok;
+  };
+  rules.forEach(([input, ok]) => input.addEventListener('input', () => {
+    if (input.getAttribute('aria-invalid') === 'true' && ok()) mark(input, true);
+  }));
+
+  /* ---------- Фотографии ---------- */
+  const box = form.querySelector('.photos');
+  const add = box.querySelector('.photos__add');
+  const picker = document.getElementById('f-photos');
+  const photoErr = document.getElementById('e-photos');
+  let photos = [];
+
+  const refresh = () => box.classList.toggle('is-full', photos.length >= MAX_PHOTOS);
+  const addPhotos = files => {
+    const problems = new Set();
+    for (const file of files) {
+      if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) { problems.add('Можна додати лише зображення.'); continue; }
+      if (file.size > MAX_MB * 1024 * 1024) { problems.add(`Фото має бути до ${MAX_MB} МБ.`); continue; }
+      if (photos.length >= MAX_PHOTOS) { problems.add(`Можна додати до ${MAX_PHOTOS} фото.`); break; }
+      photos.push(file);
+
+      const item = document.createElement('div');
+      item.className = 'photo';
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.alt = file.name;
+      img.onload = () => URL.revokeObjectURL(url);
+      img.onerror = () => { // HEIC показывает не каждый браузер — тогда имя файла
+        const label = document.createElement('span');
+        label.textContent = file.name;
+        img.replaceWith(label);
+      };
+      img.src = url;
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.setAttribute('aria-label', `Видалити ${file.name}`);
+      del.onclick = () => {
+        photos = photos.filter(f => f !== file);
+        item.remove();
+        photoErr.hidden = true;
+        refresh();
+        picker.focus();
+      };
+      item.append(img, del);
+      add.before(item);
+    }
+    photoErr.textContent = [...problems].join(' ');
+    photoErr.hidden = !problems.size;
+    refresh();
+  };
+  picker.addEventListener('change', () => { addPhotos(picker.files); picker.value = ''; });
+  modal.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('is-drag'); });
+  modal.addEventListener('dragleave', e => { if (!modal.contains(e.relatedTarget)) box.classList.remove('is-drag'); });
+  modal.addEventListener('drop', e => { e.preventDefault(); box.classList.remove('is-drag'); addPhotos(e.dataTransfer.files); });
+
+  /* ---------- Отправка ---------- */
+  const fail = html => { status.innerHTML = html; status.hidden = false; status.scrollIntoView({ block: 'nearest' }); };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.hidden = true;
+    phone.value = formatPhone(phone.value);
+    const bad = rules.filter(([input, ok]) => !mark(input, ok()));
+    if (bad.length) return bad[0][0].focus();
+
+    const url = form.dataset.endpoint;
+    if (!url) return fail(`Онлайн-заявки ще не підключені. Зателефонуйте нам: ${PHONE}`);
+
+    const data = new FormData(form);
+    photos.forEach(f => data.append('photos', f, f.name));
+    const label = submit.firstElementChild;
+    const text = label.textContent;
+    submit.disabled = true;
+    label.textContent = 'Надсилаємо…';
+    try {
+      const res = await fetch(url, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      photos = [];
+      box.querySelectorAll('.photo').forEach(p => p.remove());
+      refresh();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      fail(`Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте: ${PHONE}`);
+    } finally {
+      submit.disabled = false;
+      label.textContent = text;
+    }
+  });
+})();

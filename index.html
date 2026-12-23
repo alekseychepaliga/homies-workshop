@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Homies Workshop — реставрація та фарбування дисків в Одесі</title>
+  <meta name="description" content="Найкраща студія реставрації та фарбування дисків у сонячній Одесі. Розрахуйте вартість ремонту: +380 (68) 18-18-979.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/img/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/iosevka-charon-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/iosevka-charon-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/iosevka-charon-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loader" role="progressbar" aria-label="Завантаження" aria-valuemin="0" aria-valuemax="100">
+    <div class="loader__logo"></div>
+    <div class="loader__box box"><span>Loading:</span><span class="loader__num">0%</span></div>
+  </div>
+
+  <header class="header">
+    <a class="logo" href="#home" aria-label="Homies Workshop"><img src="assets/img/logo.svg" width="112" height="70" alt=""></a>
+
+    <button class="burger box" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+
+    <div class="menu" id="menu">
+      <div class="lang">
+        <button class="box" type="button" lang="en">EN</button>
+        <button class="box box--active" type="button" lang="uk" aria-current="true">UA</button>
+      </div>
+      <nav class="nav box" aria-label="Головне меню">
+        <a href="#about">Про нас</a>
+        <a href="#services">Послуги</a>
+        <a href="#price">Прайс</a>
+        <a href="#works">Приклади робіт</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="phone box">
+        <a href="https://t.me/+380681818979" aria-label="Telegram"><i class="ico ico--telegram"></i></a>
+        <a href="viber://chat?number=%2B380681818979" aria-label="Viber"><i class="ico ico--viber"></i></a>
+        <a href="https://wa.me/380681818979" aria-label="WhatsApp"><i class="ico ico--whatsapp"></i></a>
+        <a class="phone__num" href="tel:+380681818979">+380 (68) 18-18-979</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="reel" aria-hidden="true">
+      <div class="reel__track">
+        <div class="tile"><video data-src="assets/video/homies-1" poster="assets/video/homies-1.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="tile"><video data-src="assets/video/homies-2" poster="assets/video/homies-2.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="tile"><video data-src="assets/video/homies-3" poster="assets/video/homies-3.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="tile"><video data-src="assets/video/homies-4" poster="assets/video/homies-4.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="tile"><video data-src="assets/video/homies-5" poster="assets/video/homies-5.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <canvas class="tile tile--ghost"></canvas>
+      </div>
+    </div>
+
+    <div class="hero__body">
+      <h1 class="title" aria-label="Homies Workshop"><span class="line">Homies</span><span class="line">Workshop</span></h1>
+      <p class="sub"><span class="line"><span>Найкраща студія реставрації</span></span> <span class="line"><span>та фарбування дисків у сонячній Одесі</span></span></p>
+      <button class="cta" type="button" data-open="calc" aria-haspopup="dialog"><span>Розрахувати вартість ремонту</span></button>
+    </div>
+
+    <span class="side" aria-hidden="true">[ 00 home ]</span>
+
+    <a class="down" href="#about" aria-label="Гортати вниз">
+      <img class="down__frame" src="assets/img/arrow-corners.svg" width="81" height="81" alt="">
+      <img class="down__arrow" src="assets/img/arrow.svg" width="81" height="81" alt="">
+    </a>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__pin">
+      <div class="about__stage">
+        <div class="about__head">
+          <span class="side" aria-hidden="true">[ 01 about ]</span>
+          <h2 class="title" id="about-title" aria-label="Майстерня"><span class="line">Майстерня</span></h2>
+          <div class="about__text">
+            <p class="sub"><span class="line"><span>Працюємо з душею. Крутимо зі стилем.</span></span> <span class="line"><span>Свої у світі колес та дисків.</span></span></p>
+            <p class="about__copy">Homies workshop — майстерня для тих, хто ставиться до автомобіля як до чогось більшого, ніж просто засіб пересування. Відновлюємо, ремонтуємо та фарбуємо диски, повертаючи їм вигляд і характер. Любимо автомобільну культуру, цінуємо деталі та робимо кожну роботу так, ніби робимо для себе.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/img/about-1.jpg" alt="Стіна майстерні: диски та клапанні кришки Mazda, Toyota і Mitsubishi" decoding="async">
+          <img src="assets/img/about-2.jpg" alt="Майстер полірує диск" decoding="async">
+          <img src="assets/img/about-3.jpg" alt="Диски із захищеною полицею перед фарбуванням" decoding="async">
+          <img src="assets/img/about-4.jpg" alt="Інструменти на верстаті майстерні" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <ul class="stats">
+      <li class="stat box">
+        <p class="stat__num" data-to="15">15</p>
+        <p class="stat__label">професійних<br>майстрів у команді</p>
+      </li>
+      <li class="stat box">
+        <p class="stat__num" data-to="20" data-suffix="К+">20К+</p>
+        <p class="stat__label">супортів відновлено<br>та пофарбовано</p>
+      </li>
+      <li class="stat box">
+        <p class="stat__num" data-to="32" data-suffix="К+">32К+</p>
+        <p class="stat__label">дисків відновлено<br>та пофарбовано</p>
+      </li>
+      <li class="stat box">
+        <p class="stat__num" data-to="12">12</p>
+        <p class="stat__label">років досвіду<br>та натхненної праці</p>
+      </li>
+    </ul>
+  </section>
+  <!-- Попап «Оцінити вартість ремонту». data-endpoint — адрес, куда уходит заявка (POST, multipart/form-data) -->
+  <dialog class="modal" id="calc" aria-labelledby="calc-title">
+    <div class="modal__panel box">
+      <button class="modal__close box" type="button" data-close aria-label="Закрити"><i></i><i></i></button>
+
+      <form class="form" data-endpoint="" novalidate>
+        <h2 class="form__title" id="calc-title">Оцініть вартість ремонту</h2>
+        <p class="form__lead">Заповніть форму, і майстер звʼяжеться з вами</p>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Імʼя</label>
+            <input id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Олександр" required aria-describedby="e-name">
+            <p class="field__err" id="e-name" hidden>Вкажіть імʼя</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Номер телефону</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" required aria-describedby="e-phone">
+            <p class="field__err" id="e-phone" hidden>Перевірте номер телефону</p>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Діаметр дисків</legend>
+          <div class="sizes">
+            <label class="size box"><input type="radio" name="diameter" value="R16">R16</label>
+            <label class="size box"><input type="radio" name="diameter" value="R17">R17</label>
+            <label class="size box"><input type="radio" name="diameter" value="R18">R18</label>
+            <label class="size box"><input type="radio" name="diameter" value="R19">R19</label>
+            <label class="size box"><input type="radio" name="diameter" value="R20+">R20+</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-task">Що потрібно зробити?</label>
+          <textarea id="f-task" name="task" rows="2" placeholder="Відновити бордюрку та перефарбувати диски в графіт"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="f-photos" id="l-photos">Фотографії дисків</label>
+          <div class="photos">
+            <label class="photos__add box">
+              <input id="f-photos" type="file" accept="image/*" multiple aria-describedby="e-photos">
+              <span class="photos__plus" aria-hidden="true"></span>Додати
+            </label>
+          </div>
+          <p class="field__err" id="e-photos" role="status" hidden></p>
+        </div>
+
+        <button class="cta form__submit" type="submit"><span>Надіслати на оцінку</span></button>
+        <p class="form__status" role="alert" hidden></p>
+      </form>
+
+      <div class="done" hidden tabindex="-1">
+        <h2 class="form__title">Заявку надіслано</h2>
+        <p class="form__lead">Майстер перегляне заявку й зателефонує вам</p>
+        <button class="cta" type="button" data-close><span>Добре</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="about.js"></script>
+  <script src="form.js"></script>
+</body>
+</html>
