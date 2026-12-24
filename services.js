@@ -2,6 +2,7 @@
   const root = document.getElementById('services');
   const pin = root.querySelector('.services__pin');
   const stage = root.querySelector('.services__stage');
+  const list = root.querySelector('.services__list');
   const header = document.querySelector('.header');
 
   /* ---------- Шапка: на светлом экране градиент сменяется чёрной плашкой ---------- */
@@ -75,6 +76,7 @@
     clear = wide ? root.querySelector('.title .ch:last-child').getBoundingClientRect().right : 0;
     total = 0;
     items.forEach((it, i) => {
+      if (!wide) it.shots.style.setProperty('--room', list.clientHeight - it.shots.offsetTop - 44 + 'px'); // фото занимают место, что осталось под описанием
       it.h = it.el.offsetHeight;
       it.row = it.copy.offsetTop + it.copy.offsetHeight + 2 * gap;
       it.hold = it.h * HOLD;

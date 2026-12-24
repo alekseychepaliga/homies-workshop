@@ -157,22 +157,22 @@ img { display: block; }
 .services__stage { container-type: inline-size; position: relative; min-height: 100svh; padding: calc(254 * var(--u)) 0 calc(108 * var(--u)); }
 .services .title { position: absolute; z-index: 1; top: calc(238 * var(--u)); left: var(--pad); font-size: calc(95 * var(--u)); line-height: 1.2; color: #000; text-transform: uppercase; }
 .services .side { top: calc(258 * var(--u)); text-transform: uppercase; }
-.service__text { min-height: calc(222 * var(--u)); padding: 0 var(--pad) calc(24 * var(--u)) 50.365%; }
+.service__text { min-height: calc(222 * var(--u)); padding: 0 var(--pad) max(12px, 13 * var(--u)) 50.365%; }
 .service .sub { margin: 0; font-weight: 400; color: inherit; text-transform: uppercase; }
 .service__copy { max-width: max(440px, 542 * var(--h)); margin: calc(25 * var(--u)) 0 0; font: 400 max(14px, 14 * var(--u))/1.21 Inter, system-ui, sans-serif; color: #7e7e7e; }
+.service__copy--wide { max-width: max(440px, 587 * var(--h)); }
 .service__shots { display: flex; gap: calc(37 * var(--u)); padding: 0 var(--pad) 0 50.365%; overflow-x: auto; }
 .service__shots > img { flex: none; width: calc(573 * var(--u)); height: calc(458 * var(--u)); object-fit: cover; }
-.service__shots .shot { flex: none; width: calc(573 * var(--u)); height: calc(458 * var(--u)); background: #d2d2d2; }
 .service { padding-bottom: calc(64 * var(--u)); }
 .service__line { display: none; }
 /* Последний кадр карусели — кнопка заказа */
-.order { flex: 0 0 100%; height: calc(458 * var(--u)); padding: calc(8 * var(--u)) 0 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; transition: color .3s; }
-.order .order__icon { flex: none; width: auto; height: 40%; aspect-ratio: 1; object-fit: fill; transition: scale .6s var(--out); }
-.order__icon--stub { --line: var(--yellow); display: grid; place-items: center; }
-.order__icon--stub i { width: 38%; aspect-ratio: 1; background: #3b3b3b; }
+.order { flex: 0 0 100%; height: calc(458 * var(--u)); padding: calc(8 * var(--u)) 0 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; transition: color .3s, background .3s; }
+.order__icon { position: relative; flex: none; height: 40%; aspect-ratio: 1; }
+.order__icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .3s; }
+.order__icon img + img { opacity: 0; }
 .order__label { font-weight: 700; font-size: max(18px, 28 * var(--u)); line-height: 1.27; text-transform: uppercase; text-align: center; }
 .order:focus-visible { outline: 2px solid var(--yellow); outline-offset: -8px; }
-@media (hover: hover) { .order:hover { color: var(--yellow); } .order:hover .order__icon { scale: 1.06; } }
+@media (hover: hover) { .order:hover { background: #080808; color: var(--yellow); } .order:hover img { opacity: 0; } .order:hover img + img { opacity: 1; } }
 /* Экран закреплён: место каждой услуги считает services.js */
 .is-pinned .services__stage { position: sticky; top: 0; height: max(100svh, 1080 * var(--u)); padding-bottom: 0; overflow: clip; }
 .is-pinned .services__list { position: relative; height: 100%; }
@@ -366,8 +366,8 @@ img { display: block; }
   .is-pinned .services__list { flex: 1 1 0; height: auto; overflow: clip; }
   .service__text { min-height: 0; padding: 0 var(--pad) 18px; }
   .service__copy { max-width: 620px; margin-top: 12px; line-height: 1.4; }
-  .service__shots { --ph: min(clamp(150px, 100svh - 440px, 520px), (100cqw - 2 * var(--pad)) * .72); gap: 12px; padding: 0 var(--pad); }
-  .service__shots > img, .service__shots .shot { height: var(--ph); width: calc(var(--ph) * 573 / 458); }
+  .service__shots { --ph: min(clamp(130px, var(--room, 100svh - 440px), 520px), (100cqw - 2 * var(--pad)) * .72); gap: 12px; padding: 0 var(--pad); }
+  .service__shots > img { height: var(--ph); width: calc(var(--ph) * 573 / 458); }
   .service { padding-bottom: 28px; }
   .is-pinned .service__line { left: var(--pad); }
   .order { height: var(--ph); }
