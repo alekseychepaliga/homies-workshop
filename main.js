@@ -40,6 +40,9 @@
   $$('section[id]').forEach(s => spy.observe(s));
   addEventListener('keydown', e => e.key === 'Escape' && toggle(false));
 
+  // Внутренние страницы: без видео и прелоадера, всё появляется сразу
+  if (!$('.hero')) return root.classList.add('go');
+
   /* ---------- Карусель ----------
      Видео стоят встык. Уехавшее влево переставляется в конец,
      а пока оно видно с обоих краёв, правую копию рисует canvas. */

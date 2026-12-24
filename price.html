@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Прайс-лист — Homies Workshop, Одеса</title>
+  <meta name="description" content="Ціни на фарбування, алмазне шліфування, полірування та розбирання дисків у Homies Workshop, Одеса.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/img/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/iosevka-charon-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/iosevka-charon-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/iosevka-charon-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header is-solid">
+    <a class="logo" href="./" aria-label="Homies Workshop"><img src="assets/img/logo.svg" width="112" height="70" alt=""></a>
+
+    <button class="burger box" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+
+    <div class="menu" id="menu">
+      <div class="lang">
+        <button class="box" type="button" lang="en">EN</button>
+        <button class="box box--active" type="button" lang="uk" aria-current="true">UA</button>
+      </div>
+      <nav class="nav box" aria-label="Головне меню">
+        <a href="./#about">Про нас</a>
+        <a href="./#services">Послуги</a>
+        <a class="is-active" href="price.html" aria-current="page">Прайс</a>
+        <a href="./#works">Приклади робіт</a>
+        <a href="./#contacts">Контакти</a>
+      </nav>
+      <!-- TODO: вписать href="https://www.instagram.com/…/" target="_blank" rel="noopener" -->
+      <a class="insta box" aria-label="Наш інстаграм"><i class="ico ico--instagram"></i><span>Наш інстаграм</span></a>
+      <div class="phone box">
+        <a href="https://t.me/+380681818979" aria-label="Telegram"><i class="ico ico--telegram"></i></a>
+        <a href="viber://chat?number=%2B380681818979" aria-label="Viber"><i class="ico ico--viber"></i></a>
+        <a href="https://wa.me/380681818979" aria-label="WhatsApp"><i class="ico ico--whatsapp"></i></a>
+        <a class="phone__num" href="tel:+380681818979">+380 (68) 18-18-979</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="price">
+    <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="./">[ Головна ]</a> <span aria-current="page">[ Прайс ]</span></nav>
+    <h1 class="title" aria-label="Прайс-лист"><span class="line">Прайс-лист</span></h1>
+
+    <!-- Цены правятся только здесь: мобильный вид price.js собирает из этой же таблицы -->
+    <section class="price__block" aria-labelledby="price-paint">
+      <h2 class="price__name" id="price-paint">Фарбування дисків</h2>
+      <div class="price__wide">
+        <table class="price__table" data-by="diameter" aria-labelledby="price-paint">
+          <colgroup><col style="width:9.66%"><col style="width:5.11%"><col span="4" style="width:11.932%"><col span="4" style="width:9.375%"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Діаметр</th>
+              <th scope="col" rowspan="2">К-ть</th>
+              <th scope="col" rowspan="2">Фарбування<br> в один колір</th>
+              <th scope="col" rowspan="2">Чорний глянець</th>
+              <th scope="col" rowspan="2">Фарбування<br> з алмазним<br> шліфуванням</th>
+              <th scope="col" rowspan="2">Чорний глянець<br> + шліфування</th>
+              <th scope="colgroup" colspan="2">Дзеркальне полірування полок<small>Вартість від</small></th>
+              <th scope="colgroup" colspan="2">Розбирання / збирання дисків</th>
+            </tr>
+            <tr>
+              <th scope="col">Без лаку</th>
+              <th scope="col">Під лаком</th>
+              <th scope="col">Двоскладові</th>
+              <th scope="col">Трьохскладові</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">13–16</th><th scope="row">4</th><td>8&nbsp;600</td><td>6&nbsp;600</td><td>12&nbsp;000</td><td>9&nbsp;600</td><td>6&nbsp;000</td><td>8&nbsp;000</td><td>2&nbsp;500</td><td>3&nbsp;500</td></tr>
+            <tr><th scope="row">2</th><td>5&nbsp;375</td><td>4&nbsp;125</td><td>7&nbsp;500</td><td>6&nbsp;000</td><td>3&nbsp;750</td><td>5&nbsp;000</td><td>1&nbsp;500</td><td>2&nbsp;200</td></tr>
+            <tr><th scope="row">1</th><td>3&nbsp;225</td><td>2&nbsp;475</td><td>4&nbsp;500</td><td>3&nbsp;600</td><td>2&nbsp;250</td><td>3&nbsp;000</td><td>940</td><td>1&nbsp;100</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">17–18</th><th scope="row">4</th><td>9&nbsp;600</td><td>7&nbsp;600</td><td>13&nbsp;000</td><td>10&nbsp;400</td><td>8&nbsp;000</td><td>10&nbsp;000</td><td>3&nbsp;000</td><td>4&nbsp;500</td></tr>
+            <tr><th scope="row">2</th><td>6&nbsp;000</td><td>4&nbsp;750</td><td>8&nbsp;125</td><td>6&nbsp;500</td><td>5&nbsp;000</td><td>6&nbsp;250</td><td>1&nbsp;875</td><td>2&nbsp;800</td></tr>
+            <tr><th scope="row">1</th><td>3&nbsp;600</td><td>2&nbsp;850</td><td>4&nbsp;875</td><td>3&nbsp;900</td><td>3&nbsp;000</td><td>3&nbsp;750</td><td>1&nbsp;125</td><td>1&nbsp;700</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">19–20</th><th scope="row">4</th><td>11&nbsp;000</td><td>9&nbsp;000</td><td>15&nbsp;000</td><td>12&nbsp;000</td><td>10&nbsp;000</td><td>12&nbsp;000</td><td>3&nbsp;500</td><td>5&nbsp;000</td></tr>
+            <tr><th scope="row">2</th><td>6&nbsp;875</td><td>5&nbsp;625</td><td>9&nbsp;375</td><td>7&nbsp;500</td><td>6&nbsp;250</td><td>7&nbsp;500</td><td>2&nbsp;200</td><td>3&nbsp;125</td></tr>
+            <tr><th scope="row">1</th><td>4&nbsp;125</td><td>3&nbsp;375</td><td>5&nbsp;625</td><td>4&nbsp;500</td><td>3&nbsp;750</td><td>4&nbsp;500</td><td>1&nbsp;300</td><td>1&nbsp;875</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">21–22</th><th scope="row">4</th><td>15&nbsp;000</td><td>12&nbsp;000</td><td>18&nbsp;000</td><td>14&nbsp;400</td><td>12&nbsp;000</td><td>14&nbsp;000</td><td>4&nbsp;500</td><td>6&nbsp;000</td></tr>
+            <tr><th scope="row">2</th><td>9&nbsp;375</td><td>7&nbsp;500</td><td>11&nbsp;250</td><td>9&nbsp;000</td><td>7&nbsp;500</td><td>8&nbsp;750</td><td>2&nbsp;800</td><td>3&nbsp;750</td></tr>
+            <tr><th scope="row">1</th><td>5&nbsp;625</td><td>4&nbsp;500</td><td>6&nbsp;750</td><td>5&nbsp;400</td><td>4&nbsp;500</td><td>5&nbsp;250</td><td>1&nbsp;600</td><td>2&nbsp;250</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="3">23–24</th><th scope="row">4</th><td>18&nbsp;000</td><td>14&nbsp;000</td><td>22&nbsp;000</td><td>17&nbsp;600</td><td>14&nbsp;000</td><td>15&nbsp;500</td><td>5&nbsp;000</td><td>7&nbsp;000</td></tr>
+            <tr><th scope="row">2</th><td>11&nbsp;250</td><td>8&nbsp;750</td><td>13&nbsp;750</td><td>11&nbsp;000</td><td>8&nbsp;750</td><td>9&nbsp;900</td><td>3&nbsp;125</td><td>4&nbsp;375</td></tr>
+            <tr><th scope="row">1</th><td>6&nbsp;750</td><td>5&nbsp;250</td><td>8&nbsp;250</td><td>6&nbsp;600</td><td>5&nbsp;250</td><td>5&nbsp;600</td><td>1&nbsp;875</td><td>2&nbsp;625</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="price.js"></script>
+</body>
+</html>
