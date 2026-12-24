@@ -162,7 +162,7 @@ img { display: block; }
 .services .title { position: absolute; z-index: 1; top: calc(238 * var(--u)); left: var(--pad); font-size: calc(95 * var(--u)); line-height: 1.2; color: #000; text-transform: uppercase; }
 .services .title--over { color: #fff; clip-path: inset(100%); pointer-events: none; }
 .services .side { top: calc(258 * var(--u)); text-transform: uppercase; }
-.service__text { min-height: calc(222 * var(--u)); padding: 0 var(--pad) max(12px, 13 * var(--u)) 50.365%; }
+.service__text { padding: 0 var(--pad) max(24px, 37 * var(--u)) 50.365%; } /* до фото всегда одинаково, сколько бы ни было текста */
 .service .sub { margin: 0; font-weight: 400; color: inherit; text-transform: uppercase; }
 .service__copy { max-width: max(440px, 542 * var(--h)); margin: calc(25 * var(--u)) 0 0; font: 400 max(14px, 14 * var(--u))/1.21 Inter, system-ui, sans-serif; color: #7e7e7e; }
 .service__copy--wide { max-width: max(440px, 587 * var(--h)); }
@@ -171,13 +171,13 @@ img { display: block; }
 .service { padding-bottom: calc(64 * var(--u)); }
 .service__line { display: none; }
 /* Последний кадр карусели — кнопка заказа */
-.order { flex: 0 0 100%; height: calc(458 * var(--u)); padding: calc(8 * var(--u)) 0 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; transition: color .3s, background .3s; }
+.order { flex: 0 0 100%; height: calc(458 * var(--u)); padding: calc(8 * var(--u)) 0 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; }
 .order__icon { position: relative; flex: none; height: 40%; aspect-ratio: 1; }
-.order__icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s; }
-.order__icon img + img { opacity: 0; transition-delay: .2s; } /* сначала проявляется новое состояние, потом гаснет старое */
+.order__icon img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.order__icon img + img { visibility: hidden; }
 .order__label { font-weight: 700; font-size: max(18px, 28 * var(--u)); line-height: 1.27; text-transform: uppercase; text-align: center; }
 .order:focus-visible { outline: 2px solid var(--yellow); outline-offset: -8px; }
-@media (hover: hover) { .order:hover { background: #080808; color: var(--yellow); } .order:hover img { opacity: 0; transition-delay: .2s; } .order:hover img + img { opacity: 1; transition-delay: 0s; } }
+@media (hover: hover) { .order:hover { background: #080808; color: var(--yellow); } .order:hover img { visibility: hidden; } .order:hover img + img { visibility: visible; } }
 /* Экран закреплён: место каждой услуги считает services.js */
 .is-pinned .services__stage { position: sticky; top: 0; height: max(100svh, 1080 * var(--u)); padding-bottom: 0; overflow: clip; }
 .is-pinned .services__list { position: relative; height: 100%; }
@@ -370,7 +370,7 @@ img { display: block; }
   .services__list { margin-top: 14px; }
   .is-pinned .services__stage { height: max(100svh, 600px); }
   .is-pinned .services__list { flex: 1 1 0; height: auto; overflow: clip; }
-  .service__text { min-height: 0; padding: 0 var(--pad) 18px; }
+  .service__text { padding: 0 var(--pad) 18px; }
   .service__copy { max-width: 620px; margin-top: 12px; line-height: 1.4; }
   .service__shots { --ph: min(clamp(130px, var(--room, 100svh - 440px), 520px), (100cqw - 2 * var(--pad)) * .72); gap: 12px; padding: 0 var(--pad); }
   .service__shots .shot { height: var(--ph); width: calc(var(--ph) * 573 / 458); }
