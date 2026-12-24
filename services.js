@@ -27,8 +27,13 @@
     photos: [...el.querySelector('.service__shots').children],
   }));
   root.classList.add('is-pinned');
+  const title = root.querySelector('.title');
+  const over = title.cloneNode(true);
+  over.classList.add('title--over');
+  over.setAttribute('aria-hidden', 'true');
+  title.after(over);
 
-  let total = 0, top = 0, gap = 0, clear = 0, s = 0, raf = 0;
+  let total = 0, top = 0, gap = 0, wide = true, s = 0, raf = 0;
   const clamp = v => Math.min(1, Math.max(0, v));
 
   const draw = () => {
@@ -54,10 +59,19 @@
       it.line.style.opacity = wait;
       const shift = i === cur ? x : 0;
       it.shots.style.transform = `translate3d(${-shift}px,0,0)`;
-      // фото, уехавшие влево, гаснут раньше, чем поднимутся до заголовка «Послуги»
-      it.photos.forEach(p => { p.style.opacity = i === cur && push && p.offsetLeft - shift < clear ? clamp(1 - push / .16) : ''; });
       y += h;
     });
+    // уезжая вверх, фото проходят под заголовком: на них он виден белым
+    let mask = '';
+    if (wide && push) {
+      const t = over.getBoundingClientRect();
+      items[cur].photos.forEach(p => {
+        const r = p.getBoundingClientRect();
+        if (r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top)
+          mask += `M${r.left - t.left} ${r.top - t.top}h${r.width}v${r.height}h${-r.width}z`;
+      });
+    }
+    over.style.clipPath = mask ? `path('${mask}')` : '';
   };
 
   const target = () => Math.min(total, Math.max(0, top - pin.getBoundingClientRect().top));
@@ -71,9 +85,8 @@
   const wake = () => { raf ||= requestAnimationFrame(step); };
 
   const measure = () => {
-    const wide = innerWidth >= 1200;
+    wide = innerWidth >= 1200;
     gap = wide ? 42.5 * Math.min(innerWidth / 1920, innerHeight / 1080) : 20;
-    clear = wide ? root.querySelector('.title .ch:last-child').getBoundingClientRect().right : 0;
     total = 0;
     items.forEach((it, i) => {
       if (!wide) it.shots.style.setProperty('--room', list.clientHeight - it.shots.offsetTop - 44 + 'px'); // фото занимают место, что осталось под описанием
