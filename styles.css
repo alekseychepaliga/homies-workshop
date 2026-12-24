@@ -178,6 +178,12 @@ img { display: block; }
 .order__label { font-weight: 700; font-size: max(18px, 28 * var(--u)); line-height: 1.27; text-transform: uppercase; text-align: center; }
 .order:focus-visible { outline: 2px solid var(--yellow); outline-offset: -8px; }
 @media (hover: hover) { .order:hover { background: #080808; color: var(--yellow); } .order:hover img { visibility: hidden; } .order:hover img + img { visibility: visible; } }
+/* Кнопка на всю ширину под каруселью. Отступ от последней услуги уточняет services.js */
+.price-link { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(22 * var(--u)); height: max(72px, 140 * var(--u)); margin: calc(-84 * var(--u)) var(--pad) 0; scroll-margin-top: 50svh; background: var(--yellow); color: #3b3b3b; font-size: clamp(20px, 40 * var(--u), 80px); line-height: 1.2; text-transform: uppercase; }
+.price-link__icon { width: .85em; aspect-ratio: 1; background: currentColor; -webkit-mask: url(assets/img/price-list.svg) center / 100% 100%; mask: url(assets/img/price-list.svg) center / 100% 100%; }
+.price-link:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+@media (hover: hover) { .price-link:hover { background: #000; color: var(--yellow); } }
+.services { padding-bottom: calc(74 * var(--u)); }
 /* Экран закреплён: место каждой услуги считает services.js */
 .is-pinned .services__stage { position: sticky; top: 0; height: max(100svh, 1080 * var(--u)); padding-bottom: 0; overflow: clip; }
 .is-pinned .services__list { position: relative; height: 100%; }
@@ -377,6 +383,8 @@ img { display: block; }
   .service { padding-bottom: 28px; }
   .is-pinned .service__line { left: var(--pad); }
   .order { height: var(--ph); }
+  .price-link { margin-top: -36px; gap: 14px; }
+  .services { padding-bottom: 48px; }
   .order__label { font-size: clamp(16px, var(--ph) * .075, 28px); }
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
   .stat { height: auto; gap: 22px; padding: 30px 4px 18px; }

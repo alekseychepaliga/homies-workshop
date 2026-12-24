@@ -4,6 +4,7 @@
   const stage = root.querySelector('.services__stage');
   const list = root.querySelector('.services__list');
   const header = document.querySelector('.header');
+  const price = root.querySelector('.price-link');
 
   /* ---------- Шапка: на светлом экране градиент сменяется чёрной плашкой ---------- */
   const paintHeader = () => {
@@ -102,6 +103,9 @@
     top = Math.min(0, innerHeight - stage.offsetHeight);
     stage.style.top = top + 'px';
     pin.style.height = stage.offsetHeight + total + 'px';
+    // кнопка прайса встаёт под фото последней услуги, а не под пустым низом экрана
+    const end = items.at(-1).shots;
+    price.style.marginTop = 2 * gap + list.offsetTop + end.offsetTop + end.offsetHeight - stage.offsetHeight + 'px';
     s = target();
     draw();
     paintHeader();
