@@ -13,7 +13,9 @@
     address: '#ffba26', place: '#cac1ac', halo: '#0f0f0f',
   };
   const FONT = ['Iosevka Charon'];
-  const name = ['coalesce', ['get', 'name:uk'], ['get', 'name']];
+  const name = document.documentElement.lang === 'en'
+    ? ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']]
+    : ['coalesce', ['get', 'name:uk'], ['get', 'name']];
   const width = (...stops) => ['interpolate', ['exponential', 1.5], ['zoom'], ...stops];
   const cls = (...list) => ['match', ['get', 'class'], list, true, false];
   const layer = (id, type, src, paint, more = {}) => ({ id, type, source: 'osm', 'source-layer': src, paint, ...more });
@@ -59,10 +61,10 @@
       cooperativeGestures: true, // колесо и палец листают страницу, а не карту
       attributionControl: { compact: false },
       locale: {
-        'CooperativeGesturesHandler.WindowsHelpText': 'Щоб змінити масштаб, прокручуйте з Ctrl',
-        'CooperativeGesturesHandler.MacHelpText': 'Щоб змінити масштаб, прокручуйте з ⌘',
-        'CooperativeGesturesHandler.MobileHelpText': 'Рухайте карту двома пальцями',
-        'Map.Title': 'Карта',
+        'CooperativeGesturesHandler.WindowsHelpText': T('Щоб змінити масштаб, прокручуйте з Ctrl'),
+        'CooperativeGesturesHandler.MacHelpText': T('Щоб змінити масштаб, прокручуйте з ⌘'),
+        'CooperativeGesturesHandler.MobileHelpText': T('Рухайте карту двома пальцями'),
+        'Map.Title': T('Карта'),
       },
     });
     map.touchZoomRotate.disableRotation();

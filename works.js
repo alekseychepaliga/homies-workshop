@@ -12,7 +12,7 @@
   const draw = () => {
     box.style.setProperty('--x', x + '%');
     handle.setAttribute('aria-valuenow', Math.round(to));
-    handle.setAttribute('aria-valuetext', `До — ${Math.round(to)}%, після — ${100 - Math.round(to)}%`);
+    handle.setAttribute('aria-valuetext', T('До — {n}%, після — {m}%', { n: Math.round(to), m: 100 - Math.round(to) }));
   };
   const step = () => {
     x += (to - x) * ease;
@@ -75,7 +75,7 @@
     b.type = 'button';
     b.className = 'box';
     b.textContent = String(i + 1).padStart(2, '0');
-    b.setAttribute('aria-label', `Робота ${i + 1}`);
+    b.setAttribute('aria-label', T('Робота {n}', { n: i + 1 }));
     b.addEventListener('click', () => show(i));
     pages.append(b);
   });

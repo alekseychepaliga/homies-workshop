@@ -167,8 +167,10 @@
   /* ---------- Прелоадер ----------
      Процент настоящий: шрифты, первые кадры и готовность каждого видео.
      Видео ждём не дольше MAX_WAIT, чтобы медленная сеть не держала сайт. */
-  const MIN_TIME = 1400;
-  const MAX_WAIT = 7000;
+  const again = window.langSwitched; // сменили язык: всё уже в кэше, долго не держим
+  if (again) header.classList.add('header--ready');
+  const MIN_TIME = again ? 300 : 1400;
+  const MAX_WAIT = again ? 1200 : 7000;
   const loader = $('.loader');
   const num = $('.loader__num');
   const parts = [

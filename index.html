@@ -12,7 +12,14 @@
   <link rel="preload" href="assets/fonts/iosevka-charon-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/iosevka-charon-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/iosevka-charon-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (root => {
+      root.classList.add('js');
+      let lang = new URLSearchParams(location.search).get('lang');
+      try { if (lang) localStorage.setItem('lang', lang); else lang = localStorage.getItem('lang'); } catch {}
+      if (lang === 'en') { root.lang = 'en'; root.classList.add('i18n'); } // спрятано, пока i18n.js не переведёт
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -363,6 +370,7 @@
   </footer>
 
   <script src="modal.js"></script>
+  <script src="i18n.js" onerror="document.documentElement.classList.remove('i18n'); window.T = s => s"></script>
   <script src="works.js"></script>
   <script src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
   <script src="about.js"></script>

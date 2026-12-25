@@ -23,10 +23,10 @@
     const box = document.createElement('div');
     box.className = 'price__small';
     box.innerHTML = `
-      <fieldset class="price__sizes"><legend>Діаметр диска</legend><div>${sizes.map((s, i) =>
+      <fieldset class="price__sizes"><legend>${T('Діаметр диска')}</legend><div>${sizes.map((s, i) =>
         `<label><input type="radio" name="size-${t}" value="${i}"${i ? '' : ' checked'}><span>${s.name}</span></label>`).join('')}</div></fieldset>
       <table class="price__list" aria-labelledby="${table.getAttribute('aria-labelledby')}">
-        <thead><tr><th scope="col">К-ть дисків</th>${counts.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+        <thead><tr><th scope="col">${T('К-ть дисків')}</th>${counts.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
         <tbody>${lines.map(l => l.group
           ? `<tr class="price__group"><th scope="colgroup" colspan="${counts.length + 1}">${l.group}</th></tr>`
           : `<tr><th scope="row">${l.name}</th>${counts.map(() => '<td></td>').join('')}</tr>`).join('')}</tbody>
@@ -56,10 +56,10 @@
     const box = document.createElement('div');
     box.className = 'price__small price__small--one price__small--tyres';
     box.innerHTML = `
-      <fieldset class="price__sizes price__cars"><legend>Тип авто</legend><div>${radios('car', cars, 0)}</div></fieldset>
-      <fieldset class="price__sizes price__rims"><legend>Діаметр диска</legend><div></div></fieldset>
+      <fieldset class="price__sizes price__cars"><legend>${T('Тип авто')}</legend><div>${radios('car', cars, 0)}</div></fieldset>
+      <fieldset class="price__sizes price__rims"><legend>${T('Діаметр диска')}</legend><div></div></fieldset>
       <table class="price__list" aria-labelledby="${table.getAttribute('aria-labelledby')}">
-        <thead><tr><th scope="col">Послуга</th><th scope="col">Вартість, грн</th></tr></thead>
+        <thead><tr><th scope="col">${T('Послуга')}</th><th scope="col">${T('Вартість, грн')}</th></tr></thead>
         <tbody>${names.map(n => `<tr><th scope="row">${n}</th><td></td></tr>`).join('')}</tbody>
       </table>`;
     const rims = box.querySelector('.price__rims div');
@@ -92,7 +92,7 @@
     const box = document.createElement('div');
     box.className = 'price__small price__small--one';
     box.innerHTML = `<table class="price__list" aria-labelledby="${table.getAttribute('aria-labelledby')}">
-      <thead><tr><th scope="col">Послуга</th><th scope="col">Вартість, грн</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+      <thead><tr><th scope="col">${T('Послуга')}</th><th scope="col">${T('Вартість, грн')}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
     table.closest('.price__wide').after(box);
   });
 })();

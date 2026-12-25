@@ -40,9 +40,9 @@
   const suit = list => {
     const calipers = list.filter(n => SERVICES[n]?.calipers).length;
     const only = calipers > 0 && calipers === list.length; // одни супорты: диаметр не нужен
-    task.placeholder = list.length === 1 && SERVICES[list[0]]?.task || base.task;
+    task.placeholder = list.length === 1 && SERVICES[list[0]]?.task ? T(SERVICES[list[0]].task) : base.task;
     sizes.hidden = sizes.disabled = only;
-    photosLabel.textContent = only ? 'Фотографії супортів' : calipers || list.includes('Фарбування') ? 'Фотографії деталей' : base.photos;
+    photosLabel.textContent = only ? T('Фотографії супортів') : calipers || list.includes('Фарбування') ? T('Фотографії деталей') : base.photos;
   };
   const picked = () => [...pick.querySelectorAll(':checked')].map(i => i.value);
   pick.addEventListener('change', () => suit(picked()));
@@ -53,17 +53,17 @@
     pick.hidden = pick.disabled = !choosing;
     preset.disabled = choosing;
     preset.value = service;
-    title.textContent = choosing ? 'Замовити послугу' : SERVICES[service]?.title ?? base.title;
-    submit.firstElementChild.textContent = choosing || service ? 'Надіслати заявку' : base.submit;
+    title.textContent = choosing ? T('Замовити послугу') : SERVICES[service] ? T(SERVICES[service].title) : base.title;
+    submit.firstElementChild.textContent = choosing || service ? T('Надіслати заявку') : base.submit;
     suit(choosing ? picked() : [service]);
     calling = call !== undefined;
     details.forEach(el => { el.hidden = calling; });
     task.disabled = calling;
-    lead.textContent = calling ? 'Залиште номер, і майстер передзвонить вам' : base.lead;
+    lead.textContent = calling ? T('Залиште номер, і майстер передзвонить вам') : base.lead;
     if (calling) {
       preset.value = 'Консультація';
-      title.textContent = 'Замовити консультацію';
-      submit.firstElementChild.textContent = 'Передзвонити';
+      title.textContent = T('Замовити консультацію');
+      submit.firstElementChild.textContent = T('Передзвонити');
       sizes.hidden = sizes.disabled = true;
     }
     form.hidden = false;
@@ -130,9 +130,9 @@
     if (calling) return;
     const problems = new Set();
     for (const file of files) {
-      if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) { problems.add('Можна додати лише зображення.'); continue; }
-      if (file.size > MAX_MB * 1024 * 1024) { problems.add(`Фото має бути до ${MAX_MB} МБ.`); continue; }
-      if (photos.length >= MAX_PHOTOS) { problems.add(`Можна додати до ${MAX_PHOTOS} фото.`); break; }
+      if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) { problems.add(T('Можна додати лише зображення.')); continue; }
+      if (file.size > MAX_MB * 1024 * 1024) { problems.add(T('Фото має бути до {n} МБ.', { n: MAX_MB })); continue; }
+      if (photos.length >= MAX_PHOTOS) { problems.add(T('Можна додати до {n} фото.', { n: MAX_PHOTOS })); break; }
       photos.push(file);
 
       const item = document.createElement('div');
@@ -149,7 +149,7 @@
       img.src = url;
       const del = document.createElement('button');
       del.type = 'button';
-      del.setAttribute('aria-label', `Видалити ${file.name}`);
+      del.setAttribute('aria-label', T('Видалити {n}', { n: file.name }));
       del.onclick = () => {
         photos = photos.filter(f => f !== file);
         item.remove();
@@ -180,7 +180,7 @@
     if (bad.length) return (bad[0][0].querySelector('input') ?? bad[0][0]).focus();
 
     const url = form.dataset.endpoint;
-    if (!url) return fail(`Онлайн-заявки ще не підключені. Зателефонуйте нам: ${PHONE}`);
+    if (!url) return fail(T('Онлайн-заявки ще не підключені. Зателефонуйте нам: {n}', { n: PHONE }));
 
     const data = new FormData(form);
     data.set('service', data.getAll('service').join(', ')); // несколько услуг — одной строкой
@@ -188,7 +188,7 @@
     const label = submit.firstElementChild;
     const text = label.textContent;
     submit.disabled = true;
-    label.textContent = 'Надсилаємо…';
+    label.textContent = T('Надсилаємо…');
     try {
       const res = await fetch(url, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
@@ -200,7 +200,7 @@
       done.hidden = false;
       done.focus();
     } catch {
-      fail(`Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте: ${PHONE}`);
+      fail(T('Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте: {n}', { n: PHONE }));
     } finally {
       submit.disabled = false;
       label.textContent = text;
