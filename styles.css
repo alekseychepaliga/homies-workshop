@@ -321,7 +321,7 @@ img { display: block; }
 .price__table tbody tr:first-child { background: var(--yellow); color: #000; }
 .price__table tbody tr:first-child > * { border-bottom: 0; font-weight: 700; }
 .price__table tbody tr:first-child td { border-left-color: #d29a20; }
-.price__table tbody [scope=rowgroup] { border-top: 1px solid #3b3b3b; background: #000; color: var(--yellow); font-size: max(24px, 40 * var(--t)); }
+.price__table tbody [scope=rowgroup] { border-top: 1px solid #3b3b3b; background: #000; color: var(--yellow); font-size: max(17px, 26 * var(--t)); }
 .price__small { display: none; }
 /* Шиномонтаж: жёлтая полоса — тип авто, жирные столбцы — цена за 4 колеса */
 .price__table--tyres thead th { height: calc(112 * var(--t)); }
