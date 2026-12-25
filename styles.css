@@ -11,6 +11,7 @@
   /* 1 «пиксель макета» 1920×1080: всё масштабируется от него */
   --u: min(100vw / 1920, 100svh / 1080);
   --h: max(1px, var(--u));
+  --plate: calc(94.5 * var(--h)); /* высота чёрной шапки */
   --pad: clamp(20px, 80 * 100vw / 1920, 160px);
   --yellow: #ffba26;
   --sand: #cac1ac;
@@ -59,10 +60,13 @@ img { display: block; }
 /* Градиент едет вместе с закреплённой шапкой */
 .header::before { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: max(150px, 286 * var(--u)); background: linear-gradient(#000 16.8%, transparent); pointer-events: none; }
 /* Над светлым экраном вместо градиента — чёрная плашка (.is-solid ставит services.js) */
-.header::after { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: calc(135 * var(--h)); background: #000; opacity: 0; pointer-events: none; }
+.header::after { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: var(--plate); background: #000; opacity: 0; pointer-events: none; }
 .header::before, .header::after { transition: opacity .3s; }
 .header.is-solid::before { opacity: 0; }
 .header.is-solid::after { opacity: 1; }
+/* Плашка ниже обычной шапки: меню приподнимается и встаёт по её центру */
+.header { transition: top .3s; }
+.header.is-solid { top: calc((var(--plate) - 70 * var(--h)) / 2); }
 .logo { grid-column: 1; }
 .logo img { width: calc(112 * var(--h)); height: calc(70 * var(--h)); }
 .menu { display: contents; }
@@ -114,10 +118,14 @@ img { display: block; }
 .sub { margin: calc(25 * var(--u)) 0 0; font-size: max(17px, 32 * var(--u)); line-height: 1.28; color: var(--gray); }
 .sub .line { display: block; overflow: hidden; }
 .sub .line > span { display: block; }
-.cta { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-top: calc(56 * var(--u)); width: max(320px, 502 * var(--u)); height: max(56px, 90 * var(--u)); background: var(--yellow); color: #000; font-weight: 700; font-size: max(17px, 28 * var(--u)); white-space: nowrap; overflow: hidden; }
-.cta::before { content: ''; position: absolute; inset: 0; background: #fff; transform: translateY(101%); transition: transform .5s var(--out); }
-.cta:hover::before { transform: none; }
-.cta span { position: relative; }
+.cta { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-top: calc(56 * var(--u)); width: max(320px, 502 * var(--u)); height: max(56px, 90 * var(--u)); background: var(--yellow); color: #000; font-weight: 700; font-size: max(17px, 28 * var(--u)); white-space: nowrap; }
+/* Ховер всех больших кнопок: белая заливка поднимается снизу */
+:is(.cta, .price-link, .order) { isolation: isolate; overflow: hidden; }
+:is(.cta, .price-link, .order)::before { content: ''; position: absolute; z-index: -1; inset: -2px; background: #fff; transform: translateY(102%); transition: transform .5s var(--out); }
+@media (hover: hover) {
+  :is(.cta, .price-link, .order):hover::before { transform: none; }
+  :is(.cta, .price-link, .order):hover { background: #fff; transition: background-color 0s .45s; } /* чтобы по краю не просвечивал прежний фон */
+}
 
 .side { position: absolute; z-index: 1; right: calc(var(--pad) - 2px); top: calc(442 / 1080 * 100%); writing-mode: vertical-rl; rotate: 180deg; font-weight: 300; font-size: max(12px, 14 * var(--u)); line-height: 1.28; color: var(--gray); }
 
@@ -171,18 +179,17 @@ img { display: block; }
 .service { padding-bottom: calc(64 * var(--u)); }
 .service__line { display: none; }
 /* Последний кадр карусели — кнопка заказа */
-.order { flex: 0 0 100%; height: calc(458 * var(--u)); padding: calc(8 * var(--u)) 0 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; }
+.order { position: relative; flex: 0 0 100%; height: calc(458 * var(--u)); padding: calc(8 * var(--u)) 0 0; border: 0; border-radius: 0; background: #000; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10%; }
 .order__icon { position: relative; flex: none; height: 40%; aspect-ratio: 1; }
 .order__icon img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .order__icon img + img { visibility: hidden; }
 .order__label { font-weight: 700; font-size: max(18px, 28 * var(--u)); line-height: 1.27; text-transform: uppercase; text-align: center; }
 .order:focus-visible { outline: 2px solid var(--yellow); outline-offset: -8px; }
-@media (hover: hover) { .order:hover { background: #080808; color: var(--yellow); } .order:hover img { visibility: hidden; } .order:hover img + img { visibility: visible; } }
+@media (hover: hover) { .order:hover { color: #000; } .order:hover img { visibility: hidden; } .order:hover img + img { visibility: visible; } }
 /* Кнопка на всю ширину под каруселью. Отступ от последней услуги уточняет services.js */
 .price-link { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(22 * var(--u)); height: max(72px, 140 * var(--u)); margin: calc(-84 * var(--u)) var(--pad) 0; background: var(--yellow); color: #3b3b3b; font-size: clamp(20px, 40 * var(--u), 80px); line-height: 1.2; text-transform: uppercase; }
 .price-link__icon { width: .85em; aspect-ratio: 1; background: currentColor; -webkit-mask: url(assets/img/price-list.svg) center / 100% 100%; mask: url(assets/img/price-list.svg) center / 100% 100%; }
 .price-link:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
-@media (hover: hover) { .price-link:hover { background: #000; color: var(--yellow); } }
 .services { padding-bottom: calc(74 * var(--u)); }
 /* Экран закреплён: место каждой услуги считает services.js */
 .is-pinned .services__stage { position: sticky; top: 0; height: max(100svh, 1080 * var(--u)); padding-bottom: 0; overflow: clip; }
@@ -290,10 +297,9 @@ img { display: block; }
 .works .price-link { margin-top: calc(98 * var(--u)); }
 .works .price-link__icon { -webkit-mask-image: url(assets/img/instagram-big.svg); mask-image: url(assets/img/instagram-big.svg); }
 .works .price-link:focus-visible { outline-color: #fff; }
-@media (hover: hover) { .works .price-link:hover { box-shadow: inset 0 0 0 1px var(--yellow); } }
 
 /* ---------- Страница прайса ---------- */
-.price { --t: calc(100vw / 1920); min-height: 100svh; padding: calc(135 * var(--h) + 48 * var(--u)) var(--pad) calc(100 * var(--u)); background: #ececec; color: #3b3b3b; text-transform: uppercase; }
+.price { --t: calc(100vw / 1920); min-height: 100svh; padding: calc(var(--plate) + 48 * var(--u)) var(--pad) calc(100 * var(--u)); background: #ececec; color: #3b3b3b; text-transform: uppercase; }
 .crumbs { font-weight: 300; font-size: max(12px, 12 * var(--u)); line-height: 1.25; color: var(--gray); }
 .crumbs a { transition: color .3s; }
 .crumbs a:hover { color: #3b3b3b; }
@@ -403,6 +409,10 @@ img { display: block; }
 /* ---------- Планшет и телефон ---------- */
 @media (max-width: 1199px) {
   .header { left: var(--pad); display: flex; justify-content: space-between; align-items: center; top: 20px; height: 60px; }
+  :root { --plate: 70px; }
+  .header.is-solid { top: 5px; }
+  .logo img { transition: width .3s, height .3s; }
+  .header.is-solid .logo img { width: 77px; height: 48px; }
   .header::before { height: 124px; background: linear-gradient(#000 62%, transparent); }
   .logo { position: relative; z-index: 2; }
   .logo img { width: 96px; height: 60px; }
@@ -430,11 +440,10 @@ img { display: block; }
   .about__copy { max-width: 620px; margin-top: 16px; line-height: 1.4; }
   .shots { flex: 1 1 0; min-height: 46.8cqw; max-height: 82cqw; gap: 12px; margin-top: 28px; padding: 0 var(--pad); }
   .shots .shot { width: min(calc(100cqw - 2 * var(--pad)), 80svh); height: auto; align-self: stretch; }
-  .header::after { height: 100px; }
-  .services__stage { display: flex; flex-direction: column; padding: 112px 0 48px; }
+  .services__stage { display: flex; flex-direction: column; padding: 88px 0 48px; }
   .services .title--over { display: none; }
   .services .title { position: static; flex: none; padding: 0 var(--pad); font-size: min(12vw, 13svh, 84px); }
-  .services .side { top: 113px; }
+  .services .side { top: 89px; }
   .services__list { margin-top: 14px; }
   .is-pinned .services__stage { height: max(100svh, 600px); }
   .is-pinned .services__list { flex: 1 1 0; height: auto; overflow: clip; }
@@ -452,7 +461,7 @@ img { display: block; }
   .compare { aspect-ratio: 4 / 3; margin-top: 28px; }
   .works__pages { gap: 12px; margin-top: 20px; font-size: 15px; }
   .works .price-link { margin-top: 36px; }
-  .price { padding: 124px var(--pad) 48px; }
+  .price { padding: 94px var(--pad) 48px; }
   .crumbs { color: #7e7e7e; } .crumbs [aria-current] { font-weight: 400; color: #3b3b3b; }
   .price .title { margin-top: 12px; font-size: min(12vw, 84px); }
   .price__block { margin-top: 20px; }
@@ -462,7 +471,7 @@ img { display: block; }
   .price__small { display: block; margin-top: 16px; }
   .price__sizes { display: contents; }
   .price__sizes legend { padding: 0; font-size: 14px; line-height: 1.25; color: #7e7e7e; }
-  .price__sizes > div { position: sticky; z-index: 1; top: 100px; display: flex; padding: 8px 0 16px; background: #ececec; } /* диаметр остаётся под шапкой */
+  .price__sizes > div { position: sticky; z-index: 1; top: var(--plate); display: flex; padding: 8px 0 16px; background: #ececec; } /* диаметр остаётся под шапкой */
   .price__sizes label { position: relative; flex: 1; cursor: pointer; }
   .price__sizes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .price__sizes span { display: flex; align-items: center; justify-content: center; height: 48px; border: solid var(--gray); border-width: 1px 1px 1px 0; font-size: clamp(16px, 4.6vw, 22px); }
