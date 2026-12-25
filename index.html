@@ -237,6 +237,44 @@
     <a class="price-link" href="price.html"><i class="price-link__icon"></i>Дивитись повний прайс</a>
   </section>
 
+  <section class="works" id="works" aria-labelledby="works-title">
+    <div class="about__head">
+      <h2 class="title" id="works-title" aria-label="Наші роботи"><span class="line">Наші роботи</span></h2>
+      <div class="about__text">
+        <p class="sub"><span class="line"><span>Реставрації, фарбування дисків,</span></span> <span class="line"><span>супортів та інших деталей.</span></span></p>
+        <!-- TODO: вписать href="https://www.instagram.com/…/" target="_blank" rel="noopener" (здесь, в кнопке ниже и в шапке) -->
+        <p class="about__copy">Краще один раз побачити, ніж сто разів почути. Зібрали для тебе приклади наших робіт — від відновлення пошкоджених дисків до повного перевтілення зі зміною кольору та фактури. Гортай, надихайся та придивляйся до деталей. А ще більше крутих робіт, фото до та після, відео з майстерні й трохи нашого повсякденного життя знайдеш <a class="works__link">у нашому Instagram</a>. Підписуйся, будемо раді бачити тебе серед своїх!</p>
+      </div>
+      <span class="side" aria-hidden="true">[ 04 work ]</span>
+    </div>
+
+    <!-- Новая работа: скопировать <figure>, фото «до» и «после» одного размера. Кнопки 01, 02… works.js добавит сам -->
+    <div class="compare">
+      <div class="compare__slides">
+        <figure class="compare__slide is-on">
+          <img src="assets/img/works/1-after.jpg" width="1344" height="756" alt="Той самий диск після: золотий із полірованою полицею" loading="lazy" draggable="false">
+          <b class="compare__tag compare__tag--after">Після</b>
+          <div class="compare__before">
+            <img src="assets/img/works/1-before.jpg" width="1344" height="756" alt="Диск до реставрації: сірий, з потертостями" loading="lazy" draggable="false">
+            <b class="compare__tag">До</b>
+          </div>
+        </figure>
+        <figure class="compare__slide">
+          <img src="assets/img/works/2-after.jpg" width="1376" height="768" alt="Той самий диск SSR після: бірюзовий центр, дзеркальна полиця" loading="lazy" draggable="false">
+          <b class="compare__tag compare__tag--after">Після</b>
+          <div class="compare__before">
+            <img src="assets/img/works/2-before.jpg" width="1376" height="768" alt="Диск SSR до реставрації: іржаві болти, пошкоджена полиця" loading="lazy" draggable="false">
+            <b class="compare__tag">До</b>
+          </div>
+        </figure>
+      </div>
+      <i class="compare__line"></i>
+      <div class="compare__handle" role="slider" tabindex="0" aria-label="Порівняти до і після" aria-valuemin="0" aria-valuemax="100" aria-valuenow="41"></div>
+    </div>
+    <div class="works__pages" role="group" aria-label="Приклади робіт"></div>
+    <a class="price-link works__insta"><i class="price-link__icon"></i>Дивитись більше в інстаграм</a>
+  </section>
+
   <!-- Попап «Оцінити вартість ремонту». data-endpoint — адрес, куда уходит заявка (POST, multipart/form-data) -->
   <dialog class="modal" id="calc" aria-labelledby="calc-title">
     <div class="modal__panel box">
@@ -299,6 +337,7 @@
     </div>
   </dialog>
 
+  <script src="works.js"></script>
   <script src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
   <script src="about.js"></script>
   <script src="services.js"></script>
