@@ -38,4 +38,46 @@
     show(0);
     table.closest('.price__wide').after(box);
   });
+
+  /* ---------- Мобильный вид шиномонтажа ----------
+     Выбор типа авто и диаметра, ниже работы строками с одной ценой. */
+  document.querySelectorAll('.price__table[data-by="car"]').forEach((table, t) => {
+    const names = [...table.tHead.rows[0].cells].slice(1).map(th => th.innerHTML);
+    const cars = [...table.tBodies].map(body => ({
+      name: body.dataset.short,
+      sizes: [...body.rows].slice(1).map(tr => ({
+        name: tr.cells[0].textContent,
+        prices: [...tr.querySelectorAll('td')].map(td => td.textContent),
+      })),
+    }));
+    const radios = (group, list, on) => list.map((x, i) =>
+      `<label><input type="radio" name="${group}-${t}" value="${i}"${i === on ? ' checked' : ''}><span>${x.name}</span></label>`).join('');
+
+    const box = document.createElement('div');
+    box.className = 'price__small price__small--tyres';
+    box.innerHTML = `
+      <fieldset class="price__sizes price__cars"><legend>Тип авто</legend><div>${radios('car', cars, 0)}</div></fieldset>
+      <fieldset class="price__sizes price__rims"><legend>Діаметр диска</legend><div></div></fieldset>
+      <table class="price__list" aria-labelledby="${table.getAttribute('aria-labelledby')}">
+        <thead><tr><th scope="col">Послуга</th><th scope="col">Вартість, грн</th></tr></thead>
+        <tbody>${names.map(n => `<tr><th scope="row">${n}</th><td></td></tr>`).join('')}</tbody>
+      </table>`;
+    const rims = box.querySelector('.price__rims div');
+    const cells = box.querySelectorAll('tbody td');
+    let car = cars[0], size = car.sizes[0];
+    const show = () => cells.forEach((td, i) => { td.textContent = size.prices[i]; });
+    const list = () => { rims.innerHTML = radios('rim', car.sizes, car.sizes.indexOf(size)); show(); };
+    box.addEventListener('change', e => {
+      if (e.target.closest('.price__cars')) {
+        car = cars[e.target.value];
+        size = car.sizes.find(s => s.name === size.name) ?? car.sizes[0]; // тот же диаметр, если он есть
+        list();
+      } else {
+        size = car.sizes[e.target.value];
+        show();
+      }
+    });
+    list();
+    table.closest('.price__wide').after(box);
+  });
 })();

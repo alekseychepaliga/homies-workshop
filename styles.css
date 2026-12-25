@@ -323,6 +323,22 @@ img { display: block; }
 .price__table tbody tr:first-child td { border-left-color: #d29a20; }
 .price__table tbody [scope=rowgroup] { border-top: 1px solid #3b3b3b; background: #000; color: var(--yellow); font-size: max(24px, 40 * var(--t)); }
 .price__small { display: none; }
+/* Шиномонтаж: жёлтая полоса — тип авто, жирные столбцы — цена за 4 колеса */
+.price__table--tyres thead th { height: calc(112 * var(--t)); }
+.price__table--tyres thead th:first-child { color: var(--sand); }
+.price__table--tyres tbody [scope=rowgroup] { border-top: 0; background: none; color: #000; }
+.price__table--tyres tbody tr:first-child > * { height: max(42px, 60 * var(--t)); font-size: max(18px, 26 * var(--t)); }
+.price__table--tyres tbody [scope=row] { background: #000; border-bottom-color: #3b3b3b; color: var(--yellow); font-size: max(17px, 26 * var(--t)); line-height: 1.1; }
+.price__table--tyres :is(td:nth-child(6), td:nth-child(9)) { font-weight: 700; color: #000; }
+/* Додаткові послуги: одна таблица на все экраны */
+.price__extra { margin-top: calc(36 * var(--u)); }
+.price__extra thead { background: #000; color: var(--yellow); font-size: max(13px, 18 * var(--t)); }
+.price__extra thead th { height: max(48px, 72 * var(--t)); }
+.price__extra tr > :first-child { width: 70%; padding: 0 calc(28 * var(--t)); text-align: left; }
+.price__extra tr > * + * { border-left: 1px solid var(--gray); }
+.price__extra thead tr > * + * { border-color: #3b3b3b; }
+.price__extra tbody :is(th, td) { height: max(42px, 60 * var(--t)); border-bottom: 1px solid var(--gray); font-size: max(16px, 24 * var(--t)); }
+.price__extra td { font-weight: 700; color: #000; }
 
 /* ---------- Появление ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -372,7 +388,7 @@ img { display: block; }
   .services.in .side { animation: fade .8s ease .9s both; }
   .go .price .title .ch { animation: rise 1s var(--out) calc(.1s + var(--n) * .045s) both; }
   .go .price__name { animation: settle-in .9s var(--out) .4s both; }
-  .go :is(.price__wide, .price__small) { animation: fade .8s ease .55s both; }
+  .go :is(.price__wide, .price__small, .price__extra) { animation: fade .8s ease .55s both; }
   .js .header--ready :is(.logo, .lang .box, .burger, .nav, .insta, .phone, .nav a, .phone a, .corner) { opacity: 1; animation: none; }
   .js .stat.in { animation: fade .5s ease both; }
   .go .stat .corner { animation: none; }
@@ -484,6 +500,20 @@ img { display: block; }
   .price__list tbody tr:not(.price__group) { height: 60px; }
   .price__list tbody .price__group ~ tr:not(.price__group) { height: 52px; }
   .price__list tbody .price__group > th { height: 44px; padding: 8px 12px; border: 0; background: #000; color: var(--yellow); }
+  .price__small--tyres .price__sizes > div { position: static; }
+  .price__rims > div { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 8px; }
+  .price__rims label:nth-child(5n + 1) span { border-left-width: 1px; }
+  .price__rims span { line-height: 1.05; text-align: center; }
+  .price__small--tyres .price__list tr > :first-child { width: 64%; }
+  .price__small--tyres .price__list thead th + th { background: #000; color: var(--yellow); font-weight: 400; font-size: clamp(14px, 3.85vw, 20px); }
+  .price__extra { margin-top: 16px; font-size: clamp(16px, 4.6vw, 22px); line-height: 1.25; }
+  .price__extra thead { font-size: clamp(14px, 3.85vw, 20px); }
+  .price__extra thead th:first-child { padding-left: 12px; color: var(--sand); }
+  .price__extra tr > :first-child { width: 64%; padding: 8px 8px 8px 0; }
+  .price__extra tbody :is(th, td) { height: 52px; font-size: inherit; }
+  .price__extra tbody th { font-size: clamp(14px, 3.85vw, 20px); }
+  .price__extra tr > * + * { border-left: 0; }
+  .price__extra td { background: var(--yellow); border-bottom-color: var(--yellow); }
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
   .stat { height: auto; gap: 22px; padding: 30px 4px 18px; }
   .stat__num { font-size: clamp(52px, 15vw, 110px); }
