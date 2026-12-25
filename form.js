@@ -14,8 +14,43 @@
   [...form.children].forEach((el, i) => el.style.setProperty('--n', i));
 
   /* ---------- Открытие и закрытие ---------- */
+  /* Одна форма на всё: заголовок и подсказки зависят от услуги.
+     data-service — услуга известна заранее, data-pick — человек выбирает её в форме. */
+  const SERVICES = {
+    'Фарбування': { title: 'Замовити фарбування', task: 'Перефарбувати диски в графіт або супорти в жовтий' },
+    'Полірування': { title: 'Замовити полірування', task: 'Відполірувати полиці дисків до дзеркального стану' },
+    'Алмазна проточка': { title: 'Замовити алмазну проточку', task: 'Оновити проточку та покрити диски лаком' },
+    'Ремонт дисків': { title: 'Замовити ремонт дисків', task: 'Прибрати бордюрку, диск бʼє на швидкості' },
+    'Шиномонтаж': { title: 'Замовити шиномонтаж', task: 'Перевзути 4 колеса та відбалансувати' },
+    'Фарбування дисків': { task: 'Перефарбувати диски в графіт' },
+    'Фарбування супортів': { task: 'Пофарбувати супорти в жовтий та нанести логотип', calipers: true },
+  };
+  const title = form.querySelector('.form__title');
+  const task = form.elements.task;
+  const pick = form.querySelector('.services-pick');
+  const sizes = form.querySelector('.diameter-pick');
+  const preset = form.querySelector('[type=hidden][name=service]');
+  const photosLabel = document.getElementById('l-photos');
+  const base = { title: title.textContent, task: task.placeholder, photos: photosLabel.textContent, submit: submit.textContent };
+
+  const suit = service => {
+    const s = SERVICES[service];
+    task.placeholder = s?.task ?? base.task;
+    sizes.hidden = sizes.disabled = !!s?.calipers; // у супортов диаметра нет
+    photosLabel.textContent = s?.calipers ? 'Фотографії супортів' : service === 'Фарбування' ? 'Фотографії деталей' : base.photos;
+  };
+  const picked = () => pick.querySelector(':checked')?.value;
+  pick.addEventListener('change', () => suit(picked()));
+
   const open = e => {
-    form.elements.service.value = e.currentTarget.dataset.service || ''; // какую услугу заказывают
+    const { service = '', pick: choose } = e.currentTarget.dataset;
+    const choosing = choose !== undefined;
+    pick.hidden = pick.disabled = !choosing;
+    preset.disabled = choosing;
+    preset.value = service;
+    title.textContent = choosing ? 'Замовити послугу' : SERVICES[service]?.title ?? base.title;
+    submit.firstElementChild.textContent = choosing || service ? 'Надіслати заявку' : base.submit;
+    suit(choosing ? picked() : service);
     form.hidden = false;
     done.hidden = true;
     status.hidden = true;
@@ -55,6 +90,7 @@
 
   /* ---------- Проверка ---------- */
   const rules = [
+    [pick, () => pick.disabled || !!picked()],
     [name, () => name.value.trim().length > 1],
     [phone, () => isForeign(phone.value) ? digits(phone.value).length >= 10 : digits(formatPhone(phone.value)).length === 12],
   ];
@@ -125,7 +161,7 @@
     status.hidden = true;
     phone.value = formatPhone(phone.value);
     const bad = rules.filter(([input, ok]) => !mark(input, ok()));
-    if (bad.length) return bad[0][0].focus();
+    if (bad.length) return (bad[0][0].querySelector('input') ?? bad[0][0]).focus();
 
     const url = form.dataset.endpoint;
     if (!url) return fail(`Онлайн-заявки ще не підключені. Зателефонуйте нам: ${PHONE}`);

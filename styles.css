@@ -116,13 +116,13 @@ img { display: block; }
 .sub .line > span { display: block; }
 .cta { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-top: calc(56 * var(--u)); width: max(320px, 502 * var(--u)); height: max(56px, 90 * var(--u)); background: var(--yellow); color: #000; font-weight: 700; font-size: max(17px, 28 * var(--u)); white-space: nowrap; }
 /* Ховер всех больших кнопок: заливка поднимается снизу. На тёмном фоне белая, на светлом — #0f0f0f с жёлтым текстом */
-.services { --fill: #0f0f0f; }
+:is(.services, .price__end) { --fill: #0f0f0f; }
 :is(.cta, .price-link, .order) { isolation: isolate; overflow: hidden; }
 :is(.cta, .price-link, .order)::before { content: ''; position: absolute; z-index: -1; inset: -2px; background: var(--fill, #fff); transform: translateY(102%); transition: transform .5s var(--out); }
 @media (hover: hover) {
   :is(.cta, .price-link, .order):hover::before { transform: none; }
   :is(.cta, .price-link, .order):hover { background: var(--fill, #fff); transition: background-color 0s .45s, color .2s .08s; }
-  .services :is(.price-link, .order):hover { color: var(--yellow); } /* чтобы по краю не просвечивал прежний фон */
+  :is(.services, .price__end) :is(.price-link, .order):hover { color: var(--yellow); } /* чтобы по краю не просвечивал прежний фон */
 }
 
 .side { position: absolute; z-index: 1; right: calc(var(--pad) - 2px); top: calc(442 / 1080 * 100%); writing-mode: vertical-rl; rotate: 180deg; font-weight: 300; font-size: max(12px, 14 * var(--u)); line-height: 1.28; color: var(--gray); }
@@ -224,6 +224,7 @@ img { display: block; }
 .size input, .photos__add input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .sizes { display: flex; flex-wrap: wrap; gap: 12px; }
 .size { display: grid; place-items: center; width: 64px; height: 46px; font-size: 17px; color: var(--sand); transition: color .3s; }
+.services-pick .size { width: auto; padding: 0 18px; }
 .size:hover { color: #fff; }
 .size:has(:checked) { color: var(--yellow); --line: var(--yellow); }
 :is(.size, .photos__add):has(:focus-visible) { outline: 1px solid var(--yellow); outline-offset: 4px; }
@@ -256,6 +257,8 @@ img { display: block; }
   .form__row { grid-template-columns: 1fr; }
   .sizes { gap: 8px; }
   .size { flex: 1; width: auto; min-width: 52px; }
+  .services-pick .sizes { display: grid; grid-template-columns: 1fr 1fr; }
+  .services-pick .size { padding: 0 6px; font-size: clamp(14px, 4.1vw, 17px); }
   .photos { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -323,6 +326,10 @@ img { display: block; }
 .price__table tbody tr:first-child td { border-left-color: #d29a20; }
 .price__table tbody [scope=rowgroup] { border-top: 1px solid #3b3b3b; background: #000; color: var(--yellow); font-size: max(17px, 26 * var(--t)); }
 .price__small { display: none; }
+/* Кнопки в конце прайса */
+.price__end { display: grid; grid-template-columns: 1fr 1fr; gap: calc(37 * var(--u)); margin-top: calc(90 * var(--u)); }
+.price__end .price-link { margin: 0; }
+.price__end .price-link--line { background: none; box-shadow: inset 0 0 0 1px #3b3b3b; }
 /* Шиномонтаж: жёлтая полоса — тип авто, жирные столбцы — цена за 4 колеса */
 .price__table--tyres thead th { height: calc(112 * var(--t)); }
 .price__table--tyres thead th:first-child { color: var(--sand); }
@@ -395,7 +402,7 @@ img { display: block; }
   .services.in .side { animation: fade .8s ease .9s both; }
   .go .price .title .ch { animation: rise 1s var(--out) calc(.1s + var(--n) * .045s) both; }
   .go .price__name { animation: settle-in .9s var(--out) .4s both; }
-  .go :is(.price__wide, .price__small, .price__extra, .price__note) { animation: fade .8s ease .55s both; }
+  .go :is(.price__wide, .price__small, .price__extra, .price__note, .price__end) { animation: fade .8s ease .55s both; }
   .js .header--ready :is(.logo, .lang .box, .burger, .nav, .insta, .phone, .nav a, .phone a, .corner) { opacity: 1; animation: none; }
   .js .stat.in { animation: fade .5s ease both; }
   .go .stat .corner { animation: none; }
@@ -514,6 +521,8 @@ img { display: block; }
   .price__small--one .price__list tr > :first-child { width: 64%; }
   .price__small--one .price__list thead th + th { background: #000; color: var(--yellow); font-weight: 400; font-size: clamp(14px, 3.85vw, 20px); }
   .price__note { padding: 14px 12px; }
+  .price__end { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
+  .price__end .price-link--line { order: 1; } /* на телефоне заказ первым */
   .price__extra { margin-top: 16px; font-size: clamp(16px, 4.6vw, 22px); line-height: 1.25; }
   .price__extra thead { font-size: clamp(14px, 3.85vw, 20px); }
   .price__extra thead th:first-child { padding-left: 12px; color: var(--sand); }
