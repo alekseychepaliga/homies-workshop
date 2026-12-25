@@ -51,6 +51,14 @@
   const track = $('.reel__track');
   const tiles = $$('.tile:not(.tile--ghost)');
   const videos = tiles.map(t => $('video', t));
+
+  /* Чёрная плашка меню появляется, когда первый экран уехал под шапку */
+  const header = $('.header');
+  const paintHeader = () => header.classList.toggle('is-top', hero.getBoundingClientRect().bottom > header.offsetHeight + 8);
+  addEventListener('scroll', paintHeader, { passive: true });
+  addEventListener('resize', paintHeader);
+  paintHeader();
+
   const ghost = $('.tile--ghost');
   const ctx = ghost.getContext('2d');
   let w = 0, vw = 0, progress = 0, speed = 0, last = 0, running = false, visible = true;

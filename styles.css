@@ -57,7 +57,11 @@ img { display: block; }
 /* ---------- Шапка ---------- */
 .header { position: fixed; z-index: 5; text-transform: uppercase; top: calc((var(--plate) - 70 * var(--h)) / 2); left: calc(var(--pad) * 98 / 80); right: var(--pad); height: calc(70 * var(--h));
   display: grid; grid-template-columns: auto 101fr auto 223fr auto 203fr auto minmax(18px, 32fr) auto; font-size: calc(13 * var(--h)); line-height: 1.3; color: var(--sand); white-space: nowrap; }
-/* Чёрная плашка под меню, одинаковая на всех экранах */
+/* Чёрная плашка под меню. На первом экране (.is-top ставит main.js) вместо неё мягкий градиент */
+.header::before, .header::after { transition: opacity .3s; }
+.header::after { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: max(150px, 286 * var(--u)); background: linear-gradient(#000 16.8%, transparent); opacity: 0; pointer-events: none; }
+.header.is-top::before { opacity: 0; }
+.header.is-top::after { opacity: 1; }
 .header::before { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: var(--plate); background: #000; pointer-events: none; }
 .logo { grid-column: 1; align-self: center; }
 .logo img { width: calc(100.8 * var(--h)); height: calc(63 * var(--h)); }
@@ -404,6 +408,7 @@ img { display: block; }
 @media (max-width: 1199px) {
   .header { left: var(--pad); display: flex; justify-content: space-between; align-items: center; top: 0; height: var(--plate); }
   :root { --plate: 63px; }
+  .header::after { height: 124px; background: linear-gradient(#000 25%, transparent); }
   .logo { position: relative; z-index: 2; }
   .logo img { width: 69px; height: 43px; }
   .burger { display: block; position: relative; z-index: 2; width: 48px; height: 48px; }
