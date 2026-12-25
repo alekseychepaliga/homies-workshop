@@ -20,7 +20,8 @@
       if (lang === 'en') { root.lang = 'en'; root.classList.add('i18n'); } // спрятано, пока i18n.js не переведёт
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <!-- ?v= у стилей и скриптов: увеличить при каждой правке, чтобы браузеры не держали старые копии -->
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <div class="loader" role="progressbar" aria-label="Завантаження" aria-valuemin="0" aria-valuemax="100">
@@ -369,13 +370,13 @@
     <a class="foot__logo" href="#home" aria-label="На початок сторінки"><img src="assets/img/logo.svg" width="78" height="49" alt=""></a>
   </footer>
 
-  <script src="modal.js"></script>
-  <script src="i18n.js" onerror="document.documentElement.classList.remove('i18n'); window.T = s => s"></script>
-  <script src="works.js"></script>
-  <script src="main.js" onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="about.js"></script>
-  <script src="services.js"></script>
-  <script src="contacts.js"></script>
-  <script src="form.js"></script>
+  <script src="modal.js?v=2"></script>
+  <script src="i18n.js?v=2" onerror="document.documentElement.classList.remove('i18n'); window.T = s => s"></script>
+  <script src="works.js?v=2"></script>
+  <script src="main.js?v=2" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="about.js?v=2"></script>
+  <script src="services.js?v=2"></script>
+  <script src="contacts.js?v=2"></script>
+  <script src="form.js?v=2"></script>
 </body>
 </html>

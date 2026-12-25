@@ -287,6 +287,25 @@
   }
   root.classList.remove('i18n');
 
+  /* Язык едет в ссылках между страницами: так он не теряется из-за кэша или запрета на хранение */
+  if (english) document.querySelectorAll('a[href]').forEach(a => {
+    if (a.origin !== location.origin || a.getAttribute('href').startsWith('#')) return;
+    const url = new URL(a.href);
+    url.searchParams.set('lang', 'en');
+    a.href = url;
+  });
+  /* Кнопка «Назад» достаёт страницу из памяти браузера — на прежнем языке */
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    let lang;
+    try { lang = localStorage.getItem('lang'); } catch {}
+    if (!lang || (lang === 'en') === english) return;
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+    location.reload();
+  });
+
   /* ---------- Кнопки EN / UA ----------
      Страница перезагружается на том же месте, прелоадер при этом короткий (см. main.js). */
   const store = (box, key, value) => { try { value === undefined ? box().removeItem(key) : box().setItem(key, value); } catch {} };
