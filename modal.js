@@ -11,16 +11,16 @@ document.body.insertAdjacentHTML('beforeend', `
       <p class="form__lead">Заповніть форму, і майстер звʼяжеться з вами</p>
 
       <fieldset class="field services-pick" aria-describedby="e-service" hidden disabled>
-        <legend>Оберіть послугу</legend>
+        <legend>Оберіть послуги (можна кілька)</legend>
         <div class="sizes">
-          <label class="size box"><input type="radio" name="service" value="Фарбування дисків">Фарбування дисків</label>
-          <label class="size box"><input type="radio" name="service" value="Фарбування супортів">Фарбування супортів</label>
-          <label class="size box"><input type="radio" name="service" value="Полірування">Полірування</label>
-          <label class="size box"><input type="radio" name="service" value="Алмазна проточка">Алмазна проточка</label>
-          <label class="size box"><input type="radio" name="service" value="Ремонт дисків">Ремонт дисків</label>
-          <label class="size box"><input type="radio" name="service" value="Шиномонтаж">Шиномонтаж</label>
+          <label class="size box"><input type="checkbox" name="service" value="Фарбування дисків">Фарбування дисків</label>
+          <label class="size box"><input type="checkbox" name="service" value="Фарбування супортів">Фарбування супортів</label>
+          <label class="size box"><input type="checkbox" name="service" value="Полірування">Полірування</label>
+          <label class="size box"><input type="checkbox" name="service" value="Алмазна проточка">Алмазна проточка</label>
+          <label class="size box"><input type="checkbox" name="service" value="Ремонт дисків">Ремонт дисків</label>
+          <label class="size box"><input type="checkbox" name="service" value="Шиномонтаж">Шиномонтаж</label>
         </div>
-        <p class="field__err" id="e-service" hidden>Оберіть послугу</p>
+        <p class="field__err" id="e-service" hidden>Оберіть хоча б одну послугу</p>
       </fieldset>
 
       <div class="form__row">
