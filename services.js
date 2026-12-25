@@ -3,17 +3,7 @@
   const pin = root.querySelector('.services__pin');
   const stage = root.querySelector('.services__stage');
   const list = root.querySelector('.services__list');
-  const header = document.querySelector('.header');
   const price = root.querySelector('.price-link');
-
-  /* ---------- Шапка: на светлом экране градиент сменяется чёрной плашкой ---------- */
-  const paintHeader = () => {
-    const r = root.getBoundingClientRect();
-    header.classList.toggle('is-solid', r.top < header.offsetHeight * 2.6 && r.bottom > header.offsetHeight);
-  };
-  addEventListener('scroll', paintHeader, { passive: true });
-  addEventListener('resize', paintHeader);
-  paintHeader();
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // услуги просто идут друг под другом, фото листаются пальцем
 
@@ -108,7 +98,6 @@
     price.style.marginTop = 2 * gap + list.offsetTop + end.offsetTop + end.offsetHeight - stage.offsetHeight + 'px';
     s = target();
     draw();
-    paintHeader();
   };
   measure();
   new ResizeObserver(measure).observe(stage);

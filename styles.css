@@ -11,7 +11,7 @@
   /* 1 «пиксель макета» 1920×1080: всё масштабируется от него */
   --u: min(100vw / 1920, 100svh / 1080);
   --h: max(1px, var(--u));
-  --plate: calc(94.5 * var(--h)); /* высота чёрной шапки */
+  --plate: calc(85 * var(--h)); /* высота чёрной шапки */
   --pad: clamp(20px, 80 * 100vw / 1920, 160px);
   --yellow: #ffba26;
   --sand: #cac1ac;
@@ -55,20 +55,12 @@ img { display: block; }
 .tile--ghost { visibility: hidden; }
 
 /* ---------- Шапка ---------- */
-.header { position: fixed; z-index: 5; text-transform: uppercase; top: calc(33 * var(--h)); left: calc(var(--pad) * 98 / 80); right: var(--pad); height: calc(70 * var(--h));
+.header { position: fixed; z-index: 5; text-transform: uppercase; top: calc((var(--plate) - 70 * var(--h)) / 2); left: calc(var(--pad) * 98 / 80); right: var(--pad); height: calc(70 * var(--h));
   display: grid; grid-template-columns: auto 101fr auto 223fr auto 203fr auto minmax(18px, 32fr) auto; font-size: calc(13 * var(--h)); line-height: 1.3; color: var(--sand); white-space: nowrap; }
-/* Градиент едет вместе с закреплённой шапкой */
-.header::before { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: max(150px, 286 * var(--u)); background: linear-gradient(#000 16.8%, transparent); pointer-events: none; }
-/* Над светлым экраном вместо градиента — чёрная плашка (.is-solid ставит services.js) */
-.header::after { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: var(--plate); background: #000; opacity: 0; pointer-events: none; }
-.header::before, .header::after { transition: opacity .3s; }
-.header.is-solid::before { opacity: 0; }
-.header.is-solid::after { opacity: 1; }
-/* Плашка ниже обычной шапки: меню приподнимается и встаёт по её центру */
-.header { transition: top .3s; }
-.header.is-solid { top: calc((var(--plate) - 70 * var(--h)) / 2); }
-.logo { grid-column: 1; }
-.logo img { width: calc(112 * var(--h)); height: calc(70 * var(--h)); }
+/* Чёрная плашка под меню, одинаковая на всех экранах */
+.header::before { content: ''; position: fixed; z-index: -1; inset: 0 0 auto; height: var(--plate); background: #000; pointer-events: none; }
+.logo { grid-column: 1; align-self: center; }
+.logo img { width: calc(100.8 * var(--h)); height: calc(63 * var(--h)); }
 .menu { display: contents; }
 .lang { grid-column: 3; } .nav { grid-column: 5; } .insta { grid-column: 7; } .phone { grid-column: 9; }
 .lang, .nav, .insta, .phone { margin-top: calc(9 * var(--h)); height: calc(53 * var(--h)); display: flex; align-items: center; }
@@ -377,7 +369,7 @@ img { display: block; }
   .go .price .title .ch { animation: rise 1s var(--out) calc(.1s + var(--n) * .045s) both; }
   .go .price__name { animation: settle-in .9s var(--out) .4s both; }
   .go :is(.price__wide, .price__small) { animation: fade .8s ease .55s both; }
-  .js .header.is-solid :is(.logo, .lang .box, .burger, .nav, .insta, .phone, .nav a, .phone a, .corner) { opacity: 1; animation: none; }
+  .js .header--ready :is(.logo, .lang .box, .burger, .nav, .insta, .phone, .nav a, .phone a, .corner) { opacity: 1; animation: none; }
   .js .stat.in { animation: fade .5s ease both; }
   .go .stat .corner { animation: none; }
   .go .stat.in .corner { animation: corner .9s var(--out) backwards; }
@@ -410,14 +402,10 @@ img { display: block; }
 
 /* ---------- Планшет и телефон ---------- */
 @media (max-width: 1199px) {
-  .header { left: var(--pad); display: flex; justify-content: space-between; align-items: center; top: 20px; height: 60px; }
-  :root { --plate: 70px; }
-  .header.is-solid { top: 5px; }
-  .logo img { transition: width .3s, height .3s; }
-  .header.is-solid .logo img { width: 77px; height: 48px; }
-  .header::before { height: 124px; background: linear-gradient(#000 62%, transparent); }
+  .header { left: var(--pad); display: flex; justify-content: space-between; align-items: center; top: 0; height: var(--plate); }
+  :root { --plate: 63px; }
   .logo { position: relative; z-index: 2; }
-  .logo img { width: 96px; height: 60px; }
+  .logo img { width: 69px; height: 43px; }
   .burger { display: block; position: relative; z-index: 2; width: 48px; height: 48px; }
   .burger i { position: absolute; left: 14px; right: 14px; top: 20px; height: 1px; background: #fff; transition: transform .4s var(--out); }
   .burger i + i { top: 27px; }
@@ -442,10 +430,10 @@ img { display: block; }
   .about__copy { max-width: 620px; margin-top: 16px; line-height: 1.4; }
   .shots { flex: 1 1 0; min-height: 46.8cqw; max-height: 82cqw; gap: 12px; margin-top: 28px; padding: 0 var(--pad); }
   .shots .shot { width: min(calc(100cqw - 2 * var(--pad)), 80svh); height: auto; align-self: stretch; }
-  .services__stage { display: flex; flex-direction: column; padding: 88px 0 48px; }
+  .services__stage { display: flex; flex-direction: column; padding: 81px 0 48px; }
   .services .title--over { display: none; }
   .services .title { position: static; flex: none; padding: 0 var(--pad); font-size: min(12vw, 13svh, 84px); }
-  .services .side { top: 89px; }
+  .services .side { top: 82px; }
   .services__list { margin-top: 14px; }
   .is-pinned .services__stage { height: max(100svh, 600px); }
   .is-pinned .services__list { flex: 1 1 0; height: auto; overflow: clip; }
@@ -463,7 +451,7 @@ img { display: block; }
   .compare { aspect-ratio: 4 / 3; margin-top: 28px; }
   .works__pages { gap: 12px; margin-top: 20px; font-size: 15px; }
   .works .price-link { margin-top: 36px; }
-  .price { padding: 94px var(--pad) 48px; }
+  .price { padding: 87px var(--pad) 48px; }
   .crumbs { color: #7e7e7e; } .crumbs [aria-current] { font-weight: 400; color: #3b3b3b; }
   .price .title { margin-top: 12px; font-size: min(12vw, 84px); }
   .price__block { margin-top: 20px; }
