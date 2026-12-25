@@ -54,7 +54,7 @@
       `<label><input type="radio" name="${group}-${t}" value="${i}"${i === on ? ' checked' : ''}><span>${x.name}</span></label>`).join('');
 
     const box = document.createElement('div');
-    box.className = 'price__small price__small--tyres';
+    box.className = 'price__small price__small--one price__small--tyres';
     box.innerHTML = `
       <fieldset class="price__sizes price__cars"><legend>Тип авто</legend><div>${radios('car', cars, 0)}</div></fieldset>
       <fieldset class="price__sizes price__rims"><legend>Діаметр диска</legend><div></div></fieldset>
@@ -78,6 +78,21 @@
       }
     });
     list();
+    table.closest('.price__wide').after(box);
+  });
+
+  /* ---------- Мобильный вид таблицы из одной строки цен ----------
+     Подписи берутся из data-group и data-name каждой цены. */
+  document.querySelectorAll('.price__table[data-by="cell"]').forEach(table => {
+    let group;
+    const rows = [...table.querySelectorAll('td')].map(td => {
+      const head = td.dataset.group === group ? '' : `<tr class="price__group"><th scope="rowgroup" colspan="2">${group = td.dataset.group}</th></tr>`;
+      return `${head}<tr><th scope="row">${td.dataset.name}</th><td>${td.textContent}</td></tr>`;
+    });
+    const box = document.createElement('div');
+    box.className = 'price__small price__small--one';
+    box.innerHTML = `<table class="price__list" aria-labelledby="${table.getAttribute('aria-labelledby')}">
+      <thead><tr><th scope="col">Послуга</th><th scope="col">Вартість, грн</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
     table.closest('.price__wide').after(box);
   });
 })();
