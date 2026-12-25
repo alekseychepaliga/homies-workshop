@@ -424,7 +424,7 @@ img { display: block; }
   .nav a { height: auto; padding: 4px 0; }
 
   .title { font-size: min(15.5vw, 17svh, 120px); }
-  .sub { margin-top: 16px; font-size: clamp(15px, 4.3vw, 26px); }
+  .sub { margin-top: 16px; font-size: min(5.375vw, 32.5px); }
   .cta { margin-top: 28px; }
   .about { padding-bottom: 72px; }
   .about__stage { display: flex; flex-direction: column; justify-content: center; padding: 100px 0 28px; }
@@ -496,6 +496,9 @@ img { display: block; }
   .cta { width: 100%; }
   .down { bottom: 32px; }
 }
+/* Самые длинные строки: иначе последнее слово падает на новую */
+@media (max-width: 700px) { :is(.hero, .about) .sub { letter-spacing: -.026em; } }
+@media (max-width: 359px) { .services .side { display: none; } :is(.hero, .about) .sub { letter-spacing: -.036em; } }
 @media (max-width: 1199px) and (max-height: 560px) { .side { display: none; } }
 
 /* Текст только для скринридеров */
