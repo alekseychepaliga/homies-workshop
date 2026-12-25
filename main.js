@@ -141,6 +141,28 @@
   measure();
   new ResizeObserver(measure).observe(hero);
 
+  /* ---------- Наезд экранов ----------
+     Когда внизу показался следующий экран, содержимое текущего едет вдвое медленнее
+     страницы, и следующий его накрывает. Двигаем содержимое, а не саму секцию:
+     по её месту работают якоря меню и плашка шапки. */
+  const SLOW = .5;
+  const covered = calm ? [] : $$('section[id]').slice(0, -1);
+  if (window.ViewTimeline) covered.forEach(sec => {
+    const timeline = new ViewTimeline({ subject: sec });
+    [...sec.children].forEach(el => el.animate(
+      { translate: ['0 0', `0 ${SLOW * 100}svh`] },
+      { timeline, rangeStart: 'exit 0%', rangeEnd: 'exit 100%', fill: 'both' }));
+  });
+  else if (covered.length) {
+    const slide = () => covered.forEach(sec => {
+      const y = Math.min(innerHeight, Math.max(0, innerHeight - sec.getBoundingClientRect().bottom)) * SLOW;
+      [...sec.children].forEach(el => { el.style.translate = y ? `0 ${y}px` : ''; });
+    });
+    addEventListener('scroll', slide, { passive: true });
+    addEventListener('resize', slide);
+    slide();
+  }
+
   /* ---------- Прелоадер ----------
      Процент настоящий: шрифты, первые кадры и готовность каждого видео.
      Видео ждём не дольше MAX_WAIT, чтобы медленная сеть не держала сайт. */

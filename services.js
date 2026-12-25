@@ -107,7 +107,7 @@
 
   // С клавиатуры: подвезти кнопку «Замовити…», на которую перешли табом
   items.forEach(it => it.order.addEventListener('focus', () => {
-    if (it.order.matches(':focus-visible')) scrollTo({ top: scrollY + pin.getBoundingClientRect().top - top + it.from + it.travel + 1 });
+    if (it.order.matches(':focus-visible')) scrollTo({ top: root.offsetTop + pin.offsetTop - top + it.from + it.travel + 1 });
   }));
 
   /* ---------- Появление: как на первых двух экранах ---------- */

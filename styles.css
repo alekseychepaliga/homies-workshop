@@ -132,7 +132,7 @@ img { display: block; }
 .down__arrow { transform-origin: 52.5% 48%; }
 
 /* ---------- About ---------- */
-.about { position: relative; overflow-x: clip; padding-bottom: calc(108 * var(--u)); background: #000; }
+.about { position: relative; overflow: clip; padding-bottom: calc(108 * var(--u)); background: #000; }
 /* Экран стоит на месте, пока фото едут влево; высоту .about__pin задаёт about.js */
 .about__stage { container-type: inline-size; position: sticky; top: 0; min-height: 100svh; padding-top: calc(247 * var(--u) + max(0px, (100svh - 1080 * var(--u)) / 2)); }
 .about__head { position: relative; display: grid; grid-template-columns: 50.365% 1fr; min-height: calc(277 * var(--u)); }
@@ -163,7 +163,7 @@ img { display: block; }
 .stat__label { font-size: max(12px, 24 * var(--u)); line-height: 1.28; color: var(--gray); }
 
 /* ---------- Послуги ---------- */
-.services { position: relative; overflow-x: clip; background: #ececec; color: #3b3b3b; }
+.services { position: relative; overflow: clip; background: #ececec; color: #3b3b3b; }
 .services__stage { container-type: inline-size; position: relative; min-height: 100svh; padding: calc(254 * var(--u)) 0 calc(108 * var(--u)); }
 .services .title { position: absolute; z-index: 1; top: calc(238 * var(--u)); left: var(--pad); font-size: calc(95 * var(--u)); line-height: 1.2; color: #000; text-transform: uppercase; }
 .services .title--over { color: #fff; clip-path: inset(100%); pointer-events: none; }
