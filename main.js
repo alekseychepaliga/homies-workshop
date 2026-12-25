@@ -32,10 +32,11 @@
   $$('.menu a').forEach(a => a.addEventListener('click', () => toggle(false)));
   // активен пункт той секции, которая сейчас посередине экрана
   const spy = new IntersectionObserver(entries => entries.forEach(e => {
-    const link = $(`.nav a[href="#${e.target.id}"]`);
-    link?.classList.toggle('is-active', e.isIntersecting);
-    if (e.isIntersecting) link?.setAttribute('aria-current', 'true');
-    else link?.removeAttribute('aria-current');
+    $$(`:is(.nav, .foot__nav) a[href="#${e.target.id}"]`).forEach(link => {
+      link.classList.toggle('is-active', e.isIntersecting);
+      if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
   }), { rootMargin: '-50% 0px -50% 0px' });
   $$('section[id]').forEach(s => spy.observe(s));
   addEventListener('keydown', e => e.key === 'Escape' && toggle(false));

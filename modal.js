@@ -47,12 +47,12 @@ document.body.insertAdjacentHTML('beforeend', `
         </div>
       </fieldset>
 
-      <div class="field">
+      <div class="field for-order">
         <label for="f-task">Що потрібно зробити?</label>
         <textarea id="f-task" name="task" rows="2" placeholder="Відновити бордюрку та перефарбувати диски в графіт"></textarea>
       </div>
 
-      <div class="field">
+      <div class="field for-order">
         <label for="f-photos" id="l-photos">Фотографії дисків</label>
         <div class="photos">
           <label class="photos__add box">

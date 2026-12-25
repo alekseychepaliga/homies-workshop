@@ -15,7 +15,8 @@
 
   /* ---------- Открытие и закрытие ---------- */
   /* Одна форма на всё: заголовок и подсказки зависят от услуги.
-     data-service — услуга известна заранее, data-pick — человек отмечает одну или несколько в форме. */
+     data-service — услуга известна заранее, data-pick — человек отмечает одну или несколько в форме,
+     data-call — только имя и телефон, чтобы перезвонили. */
   const SERVICES = {
     'Фарбування': { title: 'Замовити фарбування', task: 'Перефарбувати диски в графіт або супорти в жовтий' },
     'Полірування': { title: 'Замовити полірування', task: 'Відполірувати полиці дисків до дзеркального стану' },
@@ -31,7 +32,10 @@
   const sizes = form.querySelector('.diameter-pick');
   const preset = form.querySelector('[type=hidden][name=service]');
   const photosLabel = document.getElementById('l-photos');
-  const base = { title: title.textContent, task: task.placeholder, photos: photosLabel.textContent, submit: submit.textContent };
+  const lead = form.querySelector('.form__lead');
+  const details = form.querySelectorAll('.for-order');
+  let calling = false;
+  const base = { title: title.textContent, lead: lead.textContent, task: task.placeholder, photos: photosLabel.textContent, submit: submit.textContent };
 
   const suit = list => {
     const calipers = list.filter(n => SERVICES[n]?.calipers).length;
@@ -44,7 +48,7 @@
   pick.addEventListener('change', () => suit(picked()));
 
   const open = e => {
-    const { service = '', pick: choose } = e.currentTarget.dataset;
+    const { service = '', pick: choose, call } = e.currentTarget.dataset;
     const choosing = choose !== undefined;
     pick.hidden = pick.disabled = !choosing;
     preset.disabled = choosing;
@@ -52,6 +56,16 @@
     title.textContent = choosing ? 'Замовити послугу' : SERVICES[service]?.title ?? base.title;
     submit.firstElementChild.textContent = choosing || service ? 'Надіслати заявку' : base.submit;
     suit(choosing ? picked() : [service]);
+    calling = call !== undefined;
+    details.forEach(el => { el.hidden = calling; });
+    task.disabled = calling;
+    lead.textContent = calling ? 'Залиште номер, і майстер передзвонить вам' : base.lead;
+    if (calling) {
+      preset.value = 'Консультація';
+      title.textContent = 'Замовити консультацію';
+      submit.firstElementChild.textContent = 'Передзвонити';
+      sizes.hidden = sizes.disabled = true;
+    }
     form.hidden = false;
     done.hidden = true;
     status.hidden = true;
@@ -113,6 +127,7 @@
 
   const refresh = () => box.classList.toggle('is-full', photos.length >= MAX_PHOTOS);
   const addPhotos = files => {
+    if (calling) return;
     const problems = new Set();
     for (const file of files) {
       if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) { problems.add('Можна додати лише зображення.'); continue; }
@@ -169,7 +184,7 @@
 
     const data = new FormData(form);
     data.set('service', data.getAll('service').join(', ')); // несколько услуг — одной строкой
-    photos.forEach(f => data.append('photos', f, f.name));
+    if (!calling) photos.forEach(f => data.append('photos', f, f.name));
     const label = submit.firstElementChild;
     const text = label.textContent;
     submit.disabled = true;
