@@ -16,6 +16,7 @@
     'Послуги': 'Services',
     'Прайс': 'Prices',
     'Приклади робіт': 'Our work',
+    'Мерч': 'Merch',
     'Контакти': 'Contacts',
     'Наш інстаграм': 'Our Instagram',
     'Гортати вниз': 'Scroll down',
@@ -116,6 +117,20 @@
     'Той самий диск Porsche після: графітове фарбування з алмазним шліфуванням': 'The same Porsche wheel after: graphite paint with diamond cutting',
     'Порівняти до і після': 'Compare before and after',
     'Дивитись більше в інстаграм': 'See more on Instagram',
+
+    /* Мерч */
+    'Мерч Homies': 'Homies merch',
+    'Худі Хоміс бейкері': 'Homies Bakery hoodie',
+    'Вентиль на ніпель 4шт': 'Valve caps, set of 4',
+    'Стікер Хоміс 12х14см': 'Homies sticker 12×14 cm',
+    '1600 грн': '1600 UAH',
+    '400 грн': '400 UAH',
+    '120 грн': '120 UAH',
+    'Купити': 'Buy',
+    'Замовити мерч': 'Order merch',
+    'Чорне худі з принтом Homies Bakery: диск на поворотному столі': 'Black hoodie with a Homies Bakery print: a wheel on a turntable',
+    'Золотий ковпачок на ніпель із логотипом Homies на полірованому диску': 'Gold valve cap with the Homies logo on a polished wheel',
+    'Голографічний стікер із логотипом Homies Workshop': 'Holographic Homies Workshop sticker',
 
     /* Контакти */
     'Адреса': 'Address',

@@ -21,7 +21,7 @@
     })(document.documentElement);
   </script>
   <!-- ?v= у стилей и скриптов: увеличить при каждой правке, чтобы браузеры не держали старые копии -->
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="loader" role="progressbar" aria-label="Завантаження" aria-valuemin="0" aria-valuemax="100">
@@ -44,6 +44,7 @@
         <a href="#services">Послуги</a>
         <a href="price.html">Прайс</a>
         <a href="#works">Приклади робіт</a>
+        <a href="#merch">Мерч</a>
         <a href="#contacts">Контакти</a>
       </nav>
       <a class="insta box" href="https://www.instagram.com/homies_workshop/" target="_blank" rel="noopener" aria-label="Наш інстаграм"><i class="ico ico--instagram"></i><span>Наш інстаграм</span></a>
@@ -316,10 +317,44 @@
     <a class="price-link works__insta" href="https://www.instagram.com/homies_workshop/" target="_blank" rel="noopener"><i class="price-link__icon"></i>Дивитись більше в інстаграм</a>
   </section>
 
+  <!-- Новый товар: скопировать <article>, поменять фото 5:4, название и цену (цена и в data-service: так товар придёт в заявке) -->
+  <section class="merch" id="merch" aria-labelledby="merch-title">
+    <div class="about__head">
+      <h2 class="title" id="merch-title" aria-label="Мерч Homies"><span class="line">Мерч Homies</span></h2>
+      <span class="side" aria-hidden="true">[ 05 merch ]</span>
+    </div>
+    <div class="merch__list">
+      <article class="merch__card">
+        <div class="shot merch__photo"><img src="assets/img/merch/hoodie.jpg" width="560" height="448" alt="Чорне худі з принтом Homies Bakery: диск на поворотному столі" loading="lazy" decoding="async"></div>
+        <div class="merch__row">
+          <h3 class="merch__name">Худі Хоміс бейкері</h3>
+          <p class="merch__price">1600 грн</p>
+        </div>
+        <button class="merch__buy" type="button" data-open="calc" data-merch data-service="Мерч: Худі Хоміс бейкері, 1600 грн" aria-haspopup="dialog">Купити</button>
+      </article>
+      <article class="merch__card">
+        <div class="shot merch__photo"><img src="assets/img/merch/valve.jpg" width="560" height="448" alt="Золотий ковпачок на ніпель із логотипом Homies на полірованому диску" loading="lazy" decoding="async"></div>
+        <div class="merch__row">
+          <h3 class="merch__name">Вентиль на ніпель 4шт</h3>
+          <p class="merch__price">400 грн</p>
+        </div>
+        <button class="merch__buy" type="button" data-open="calc" data-merch data-service="Мерч: Вентиль на ніпель 4шт, 400 грн" aria-haspopup="dialog">Купити</button>
+      </article>
+      <article class="merch__card">
+        <div class="shot merch__photo"><img src="assets/img/merch/sticker.jpg" width="560" height="448" alt="Голографічний стікер із логотипом Homies Workshop" loading="lazy" decoding="async"></div>
+        <div class="merch__row">
+          <h3 class="merch__name">Стікер Хоміс 12х14см</h3>
+          <p class="merch__price">120 грн</p>
+        </div>
+        <button class="merch__buy" type="button" data-open="calc" data-merch data-service="Мерч: Стікер Хоміс 12х14см, 120 грн" aria-haspopup="dialog">Купити</button>
+      </article>
+    </div>
+  </section>
+
   <section class="contacts" id="contacts" aria-labelledby="contacts-title">
     <div class="about__head">
       <h2 class="title" id="contacts-title" aria-label="Контакти"><span class="line">Контакти</span></h2>
-      <span class="side" aria-hidden="true">[ 05 contact ]</span>
+      <span class="side" aria-hidden="true">[ 06 contact ]</span>
     </div>
 
     <dl class="contacts__list">
@@ -375,19 +410,21 @@
       <a href="#services">Послуги</a>
       <a href="price.html">Прайс</a>
       <a href="#works">Приклади робіт</a>
+      <a href="#merch">Мерч</a>
       <a href="#contacts">Контакти</a>
     </nav>
     <p class="foot__copy">© 2013 - 2026 | Homies workshop</p>
     <a class="foot__logo" href="#home" aria-label="На початок сторінки"><img src="assets/img/logo.svg" width="78" height="49" alt=""></a>
   </footer>
 
-  <script src="modal.js?v=4"></script>
-  <script src="i18n.js?v=4" onerror="document.documentElement.classList.remove('i18n'); window.T = s => s"></script>
-  <script src="works.js?v=4"></script>
-  <script src="main.js?v=4" onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="about.js?v=4"></script>
-  <script src="services.js?v=4"></script>
-  <script src="contacts.js?v=4"></script>
-  <script src="form.js?v=4"></script>
+  <script src="modal.js?v=5"></script>
+  <script src="i18n.js?v=5" onerror="document.documentElement.classList.remove('i18n'); window.T = s => s"></script>
+  <script src="works.js?v=5"></script>
+  <script src="main.js?v=5" onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="about.js?v=5"></script>
+  <script src="services.js?v=5"></script>
+  <script src="merch.js?v=5"></script>
+  <script src="contacts.js?v=5"></script>
+  <script src="form.js?v=5"></script>
 </body>
 </html>

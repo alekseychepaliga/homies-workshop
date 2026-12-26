@@ -119,13 +119,13 @@ img { display: block; }
 .sub .line > span { display: block; }
 .cta { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-top: calc(56 * var(--u)); width: max(320px, 502 * var(--u)); height: max(56px, 90 * var(--u)); background: var(--yellow); color: #000; font-weight: 700; font-size: max(17px, 28 * var(--u)); white-space: nowrap; }
 /* Ховер всех больших кнопок: заливка поднимается снизу. На тёмном фоне белая, на светлом — #0f0f0f с жёлтым текстом */
-:is(.services, .price__end) { --fill: #0f0f0f; }
-:is(.cta, .price-link, .order) { isolation: isolate; overflow: hidden; }
-:is(.cta, .price-link, .order)::before { content: ''; position: absolute; z-index: -1; inset: -2px; background: var(--fill, #fff); transform: translateY(102%); transition: transform .5s var(--out); }
+:is(.services, .merch, .price__end) { --fill: #0f0f0f; }
+:is(.cta, .price-link, .order, .merch__buy) { isolation: isolate; overflow: hidden; }
+:is(.cta, .price-link, .order, .merch__buy)::before { content: ''; position: absolute; z-index: -1; inset: -2px; background: var(--fill, #fff); transform: translateY(102%); transition: transform .5s var(--out); }
 @media (hover: hover) {
-  :is(.cta, .price-link, .order):hover::before { transform: none; }
-  :is(.cta, .price-link, .order):hover { background: var(--fill, #fff); transition: background-color 0s .45s, color .2s .08s; }
-  :is(.services, .price__end) :is(.price-link, .order):hover { color: var(--yellow); } /* чтобы по краю не просвечивал прежний фон */
+  :is(.cta, .price-link, .order, .merch__buy):hover::before { transform: none; }
+  :is(.cta, .price-link, .order, .merch__buy):hover { background: var(--fill, #fff); transition: background-color 0s .45s, color .2s .08s; }
+  :is(.services, .merch, .price__end) :is(.price-link, .order, .merch__buy):hover { color: var(--yellow); } /* чтобы по краю не просвечивал прежний фон */
 }
 
 .side { position: absolute; z-index: 1; right: calc(var(--pad) - 2px); top: calc(442 / 1080 * 100%); writing-mode: vertical-rl; rotate: 180deg; font-weight: 300; font-size: max(12px, 14 * var(--u)); line-height: 1.28; color: var(--gray); }
@@ -139,10 +139,10 @@ img { display: block; }
 /* Экран стоит на месте, пока фото едут влево; высоту .about__pin задаёт about.js */
 .about__stage { container-type: inline-size; position: sticky; top: 0; min-height: 100svh; padding-top: calc(247 * var(--u) + max(0px, (100svh - 1080 * var(--u)) / 2)); }
 .about__head { position: relative; display: grid; grid-template-columns: 50.365% 1fr; min-height: calc(277 * var(--u)); }
-:is(.about, .works, .contacts) .title { margin-top: calc(-9 * var(--u)); padding-left: var(--pad); font-size: calc(95 * var(--u)); line-height: 1.2; text-transform: uppercase; }
-:is(.about, .works, .contacts) .side { top: calc(5 * var(--u)); text-transform: uppercase; }
+:is(.about, .works, .merch, .contacts) .title { margin-top: calc(-9 * var(--u)); padding-left: var(--pad); font-size: calc(95 * var(--u)); line-height: 1.2; text-transform: uppercase; }
+:is(.about, .works, .merch, .contacts) .side { top: calc(5 * var(--u)); text-transform: uppercase; }
 .about__text { padding: calc(7 * var(--u)) var(--pad) calc(32 * var(--u)) 0; }
-:is(.about, .works, .contacts) .sub { margin: 0; text-transform: uppercase; }
+:is(.about, .works, .merch, .contacts) .sub { margin: 0; text-transform: uppercase; }
 .about__copy { max-width: max(440px, 542 * var(--h)); margin: calc(39 * var(--u)) 0 0; font: 400 max(14px, 14 * var(--u))/1.21 Inter, system-ui, sans-serif; color: #7e7e7e; }
 
 .shots { display: flex; gap: calc(41 * var(--u)); padding: 0 var(--pad) 0 50.365%; will-change: transform; }
@@ -303,6 +303,19 @@ img { display: block; }
 .works .price-link__icon { -webkit-mask-image: url(assets/img/instagram-big.svg); mask-image: url(assets/img/instagram-big.svg); }
 .works .price-link:focus-visible { outline-color: #fff; }
 
+/* ---------- Мерч ---------- */
+.merch { position: relative; overflow: clip; padding: calc(211 * var(--u)) 0 calc(101 * var(--u)); background: #ececec; color: #3b3b3b; text-transform: uppercase; }
+.merch .about__head { display: block; min-height: calc(174 * var(--u)); }
+.merch .title { color: #000; }
+.merch__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(40 * 100vw / 1920); padding: 0 var(--pad); }
+.merch__card { display: flex; flex-direction: column; min-width: 0; }
+.merch__photo { aspect-ratio: 560 / 448; }
+.merch__row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: calc(30 * var(--u)) 0 calc(41 * var(--u)); font-size: max(18px, 32 * var(--u)); line-height: 1.28; }
+.merch__name { margin: 0; font: inherit; }
+.merch__price { flex: none; display: grid; place-items: center; min-width: max(92px, 152 * var(--u)); height: max(42px, 62 * var(--u)); margin: 0; padding: 0 .35em; background: var(--yellow); white-space: nowrap; }
+.merch__buy { position: relative; height: max(56px, 90 * var(--u)); background: #000; color: #fff; font-weight: 700; font-size: max(17px, 28 * var(--u)); }
+.merch__buy:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+
 /* ---------- Контакти ---------- */
 .contacts { position: relative; padding-top: max(119 * var(--u), var(--plate) + 24px); background: #000; text-transform: uppercase; }
 .contacts .about__head { min-height: calc(244 * var(--u)); }
@@ -453,6 +466,11 @@ img { display: block; }
   .services.in .service__shots > * { animation: unroll 1.2s var(--out) .3s both; }
   .services.in .service__shots > * + * { animation-delay: .45s; }
   .services.in .side { animation: fade .8s ease .9s both; }
+  .js .merch__photo { clip-path: inset(0 0 100% 0); }
+  .js :is(.merch__row, .merch__buy) { opacity: 0; }
+  .merch__card.in .merch__photo { animation: unroll 1.2s var(--out) var(--wait, 0s) both; }
+  .merch__card.in .merch__row { animation: settle-in .9s var(--out) calc(.35s + var(--wait, 0s)) both; }
+  .merch__card.in .merch__buy { animation: settle-in .9s var(--out) calc(.45s + var(--wait, 0s)) both; }
   /* Контакти: линии прочерчиваются, строки проявляются (классы .in ставит contacts.js) */
   .js .contacts__row > * { opacity: 0; }
   .js .contacts__row::before, .js .contacts__row::after { transform: scaleX(0); }
@@ -527,9 +545,9 @@ img { display: block; }
   .about { padding-bottom: 72px; }
   .about__stage { display: flex; flex-direction: column; justify-content: center; padding: 100px 0 28px; }
   .about__head { display: block; min-height: 0; padding: 0 var(--pad); }
-  :is(.about, .works, .contacts) .title { margin-top: 0; padding: 0; font-size: min(12vw, 13svh, 84px); }
+  :is(.about, .works, .merch, .contacts) .title { margin-top: 0; padding: 0; font-size: min(12vw, 13svh, 84px); }
   .about__text { padding: 0; }
-  :is(.about, .works, .contacts) .sub { margin-top: 14px; }
+  :is(.about, .works, .merch, .contacts) .sub { margin-top: 14px; }
   .about__copy { max-width: 620px; margin-top: 16px; line-height: 1.4; }
   .shots { flex: 1 1 0; min-height: 46.8cqw; max-height: 82cqw; gap: 12px; margin-top: 28px; padding: 0 var(--pad); }
   .shots .shot { width: min(calc(100cqw - 2 * var(--pad)), 80svh); height: auto; align-self: stretch; }
@@ -554,6 +572,11 @@ img { display: block; }
   .compare { aspect-ratio: 4 / 3; margin-top: 28px; }
   .works__pages { gap: 12px; margin-top: 20px; font-size: 15px; }
   .works .price-link { margin-top: 36px; }
+  .merch { padding: 112px 0 56px; }
+  .merch .about__head { min-height: 0; margin-bottom: 28px; }
+  .merch .side { top: -22px; white-space: nowrap; }
+  .merch__list { gap: 20px; }
+  .merch__row { margin: 16px 0; }
   .contacts { padding-top: 112px; }
   .contacts .about__head { min-height: 0; margin-bottom: 28px; }
   .contacts .side { top: -22px; white-space: nowrap; }
@@ -620,6 +643,13 @@ img { display: block; }
   .stat__num { font-size: clamp(52px, 15vw, 110px); }
   .stat__label { font-size: clamp(12px, 3.5vw, 22px); }
   .hero__body, .down { bottom: max(36px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 899px) {
+  .merch__list { grid-template-columns: 1fr; gap: 40px; max-width: calc(560px + 2 * var(--pad)); }
+  .merch__row { font-size: clamp(18px, 5.6vw, 28px); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .merch__card:nth-child(2) { --wait: .15s; } .merch__card:nth-child(3) { --wait: .3s; }
 }
 @media (max-width: 600px) {
   .hero__body { right: var(--pad); bottom: 116px; }

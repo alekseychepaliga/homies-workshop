@@ -16,7 +16,8 @@
   /* ---------- Открытие и закрытие ---------- */
   /* Одна форма на всё: заголовок и подсказки зависят от услуги.
      data-service — услуга известна заранее, data-pick — человек отмечает одну или несколько в форме,
-     data-call — только имя и телефон, чтобы перезвонили. */
+     data-call — только имя и телефон, чтобы перезвонили,
+     data-merch — тоже имя и телефон, а товар с ценой уходит в заявку из data-service. */
   const SERVICES = {
     'Фарбування': { title: 'Замовити фарбування', task: 'Перефарбувати диски в графіт або супорти в жовтий' },
     'Полірування': { title: 'Замовити полірування', task: 'Відполірувати полиці дисків до дзеркального стану' },
@@ -49,7 +50,7 @@
   pick.addEventListener('change', () => suit(picked()));
 
   const open = e => {
-    const { service = '', pick: choose, call } = e.currentTarget.dataset;
+    const { service = '', pick: choose, call, merch } = e.currentTarget.dataset;
     const choosing = choose !== undefined;
     pick.hidden = pick.disabled = !choosing;
     preset.disabled = choosing;
@@ -57,15 +58,22 @@
     title.textContent = choosing ? T('Замовити послугу') : SERVICES[service] ? T(SERVICES[service].title) : base.title;
     submit.firstElementChild.textContent = choosing || service ? T('Надіслати заявку') : base.submit;
     suit(choosing ? picked() : [service]);
-    calling = call !== undefined;
+    calling = call !== undefined || merch !== undefined;
     details.forEach(el => { el.hidden = calling; });
     task.disabled = calling;
     lead.textContent = calling ? T('Залиште номер, і майстер передзвонить вам') : base.lead;
     if (calling) {
+      sizes.hidden = sizes.disabled = true;
+    }
+    if (call !== undefined) {
       preset.value = 'Консультація';
       title.textContent = T('Замовити консультацію');
       submit.firstElementChild.textContent = T('Передзвонити');
-      sizes.hidden = sizes.disabled = true;
+    }
+    if (merch !== undefined) {
+      const card = e.currentTarget.closest('.merch__card');
+      title.textContent = T('Замовити мерч');
+      lead.textContent = [...card.querySelectorAll('.merch__name, .merch__price')].map(el => el.textContent).join(' — ');
     }
     form.hidden = false;
     done.hidden = true;
