@@ -48,7 +48,7 @@ img { display: block; }
 .reel { position: absolute; inset: 0; overflow: hidden; }
 .reel__track { position: absolute; inset: 0; will-change: transform; }
 .tile { position: absolute; top: 0; left: 0; height: 100%; width: var(--tile, max(56.25vh, 25vw)); transform: translateX(calc(var(--i, 0) * var(--tile, max(56.25vh, 25vw)))); }
-.tile:nth-child(2) { --i: 1; } .tile:nth-child(3) { --i: 2; } .tile:nth-child(4) { --i: 3; } .tile:nth-child(5) { --i: 4; }
+.tile:nth-child(2) { --i: 1; } .tile:nth-child(3) { --i: 2; } .tile:nth-child(4) { --i: 3; } .tile:nth-child(5) { --i: 4; } .tile:nth-child(6) { --i: 5; }
 /* Файлы цветные: ЧБ и 30 % — фильтр, который снимается под курсором (.is-lit ставит main.js) */
 .tile { opacity: .3; filter: grayscale(1); transition: opacity .6s ease, filter .6s ease; }
 .tile.is-lit { opacity: 1; filter: grayscale(0); }

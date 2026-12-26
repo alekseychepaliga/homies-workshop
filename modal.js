@@ -17,9 +17,9 @@ document.body.insertAdjacentHTML('beforeend', `
           <label class="size box"><input type="checkbox" name="service" value="Фарбування супортів">Фарбування супортів</label>
           <label class="size box"><input type="checkbox" name="service" value="Полірування">Полірування</label>
           <label class="size box"><input type="checkbox" name="service" value="Алмазна проточка">Алмазна проточка</label>
+          <label class="size box"><input type="checkbox" name="service" value="Браш-шліфування">Браш-шліфування</label>
           <label class="size box"><input type="checkbox" name="service" value="Ремонт дисків">Ремонт дисків</label>
           <label class="size box"><input type="checkbox" name="service" value="Шиномонтаж">Шиномонтаж</label>
-          <label class="size box"><input type="checkbox" name="service" value="Браш-шліфування">Браш-шліфування</label>
         </div>
         <p class="field__err" id="e-service" hidden>Оберіть хоча б одну послугу</p>
       </fieldset>
