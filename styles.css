@@ -261,6 +261,7 @@ img { display: block; }
   .sizes { gap: 8px; }
   .size { flex: 1; width: auto; min-width: 52px; }
   .services-pick .sizes { display: grid; grid-template-columns: 1fr 1fr; }
+  .services-pick .size:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .services-pick .size { padding: 0 6px; font-size: clamp(14px, 4.1vw, 17px); }
   .photos { grid-template-columns: repeat(3, 1fr); }
 }
