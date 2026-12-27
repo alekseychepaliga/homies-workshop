@@ -6,7 +6,7 @@
   const EN = {
     /* Шапка, меню, служебное */
     'Homies Workshop — реставрація та фарбування дисків в Одесі': 'Homies Workshop — wheel restoration and painting in Odesa',
-    'Найкраща студія реставрації та фарбування дисків у сонячній Одесі. Розрахуйте вартість ремонту: +380 (68) 18-18-979.': 'The best wheel restoration and painting studio in sunny Odesa. Get a repair estimate: +380 (68) 18-18-979.',
+    'Студія реставрації та фарбування дисків у сонячній Одесі. Розрахуйте вартість ремонту: +380 (68) 18-18-979.': 'Wheel restoration and painting studio in sunny Odesa. Get a repair estimate: +380 (68) 18-18-979.',
     'Завантаження': 'Loading',
     'Меню': 'Menu',
     'Головне меню': 'Main menu',
@@ -22,7 +22,7 @@
     'Гортати вниз': 'Scroll down',
 
     /* Первый экран */
-    'Найкраща студія реставрації': 'The best studio for wheel',
+    'Студія реставрації': 'A studio for wheel',
     'та фарбування дисків у сонячній Одесі': 'restoration and painting in sunny Odesa',
     'Розрахувати вартість ремонту': 'Get a repair estimate',
 
