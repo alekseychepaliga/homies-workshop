@@ -283,7 +283,7 @@ img { display: block; }
 .works__link { color: var(--yellow); text-decoration: underline; text-underline-offset: 2px; }
 .works__link:hover { color: #fff; }
 /* --x — где стоит полоска; двигает её works.js */
-.compare { --x: 40.6%; position: relative; width: calc(100% - 2 * var(--pad)); aspect-ratio: 16 / 9; max-height: 92svh; margin: calc(20 * var(--u)) var(--pad) 0; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare { --x: 40.6%; position: relative; width: calc(100% - 2 * var(--pad)); aspect-ratio: 1858 / 756; margin: calc(20 * var(--u)) var(--pad) 0; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .compare__slides { position: absolute; inset: 0; }
 .compare__slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
 .compare__slide.is-on { opacity: 1; visibility: visible; }
@@ -569,7 +569,7 @@ img { display: block; }
   .services { padding-bottom: 48px; }
   .order__label { font-size: clamp(16px, var(--ph) * .075, 28px); }
   .works { padding: 112px 0 48px; }
-  .compare { aspect-ratio: 4 / 3; margin-top: 28px; }
+  .compare { margin-top: 28px; }
   .works__pages { gap: 12px; margin-top: 20px; font-size: 15px; }
   .works .price-link { margin-top: 36px; }
   .merch { padding: 112px 0 56px; }
@@ -653,7 +653,7 @@ img { display: block; }
 }
 @media (max-width: 600px) {
   .hero__body { right: var(--pad); bottom: 116px; }
-  .compare { aspect-ratio: 1; }
+  .compare { aspect-ratio: 1; } /* на телефоне широкий кадр был бы полоской: показываем квадрат вокруг детали */
   .contacts__row:nth-child(2) dd { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .contacts__row:nth-child(2) .contact:first-child { grid-column: 1 / -1; }
   .cta { width: 100%; }
