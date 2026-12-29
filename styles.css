@@ -420,6 +420,39 @@ img { display: block; }
 .price__extra tbody :is(th, td) { height: max(42px, 60 * var(--t)); border-bottom: 1px solid var(--gray); font-size: max(16px, 24 * var(--t)); }
 .price__extra td { font-weight: 700; color: #000; }
 
+/* ---------- Анимации, которые отвечают на курсор и прокрутку ---------- */
+/* Рамка-видоискатель за курсором */
+.aim { position: fixed; z-index: 9; inset: 0; pointer-events: none; opacity: 0; color: var(--yellow); transition: opacity .25s; }
+.aim.is-on { opacity: 1; }
+.modal-open .aim, .aim.is-own { opacity: 0; }
+.aim.is-dark { color: #0f0f0f; }
+.aim b { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.aim b::before { content: ''; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; transition: width .35s var(--out), height .35s var(--out), border-color .3s; }
+.aim.is-locked b::before { width: 16px; height: 16px; }
+
+/* Одометр: окошко высотой в одну цифру */
+.odo { display: flex; justify-content: center; margin-block: -.1135em; line-height: 1; }
+.odo__d { height: 1em; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 14% 86%, transparent); mask: linear-gradient(transparent, #000 14% 86%, transparent); }
+.odo__col { display: block; transform: translateY(calc(var(--to) * -1em)); }
+.odo__col > span { display: block; height: 1em; }
+
+/* Фото шире рамки: запас, чтобы ехать внутри неё */
+.is-pinned .shot img { left: -9%; width: 118%; }
+
+/* Мерч: наклон, блик, перелив стикера */
+.merch__photo { --mx: .5; --my: .5; }
+.merch__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgb(255 255 255 / .34), transparent 48%); mix-blend-mode: soft-light; }
+.merch__photo:is(.is-tilt, .is-shine)::after { opacity: 1; }
+.merch__photo--holo::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: linear-gradient(115deg, #ff4d6d, #ffba26, #5dff9b, #39c6ff, #a45dff, #ff4d6d, #ffba26, #5dff9b, #39c6ff) calc(var(--mx) * 100%) calc(var(--my) * 100%) / 300% 300%; mix-blend-mode: color; -webkit-mask: url(assets/img/merch/sticker-mask.png) center / cover; mask: url(assets/img/merch/sticker-mask.png) center / cover; } /* маска — только сам стикер, фон не красим */
+.merch__photo--holo:is(.is-tilt, .is-shine)::before { opacity: .85; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .merch__photo { transform: perspective(900px) rotateX(calc((.5 - var(--my)) * 9deg)) rotateY(calc((var(--mx) - .5) * 11deg)); transition: transform .7s var(--out); }
+  .merch__photo.is-tilt { transition-duration: .25s; }
+}
+
+/* Буквы в подвале под фарой */
+.foot__word.is-lamp { fill: url(#lamp); }
+
 /* ---------- Появление ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .js .tile video { transform: translateY(-101%); }
@@ -490,6 +523,8 @@ img { display: block; }
   .js .header--ready :is(.logo, .lang .box, .burger, .nav, .insta, .phone, .nav a, .phone a, .corner) { opacity: 1; animation: none; }
   .js .stat.in { animation: fade .5s ease both; }
   .go .stat .corner { animation: none; }
+  .js .stat .odo__col { transform: none; }
+  .js .stat.in .odo__col { transform: translateY(calc(var(--to) * -1em)); transition: transform calc(1.5s + var(--n) * .5s) cubic-bezier(.2, .8, .15, 1); }
   .go .stat.in .corner { animation: corner .9s var(--out) backwards; }
   /* 4. Кнопка, подпись, стрелка */
   .go .hero .cta { animation: wipe .9s var(--out) 4s both; }

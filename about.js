@@ -21,9 +21,12 @@
   about.classList.add('is-pinned');
 
   const target = () => Math.min(travel, Math.max(0, top - pin.getBoundingClientRect().top));
+  const drift = at => Math.max(-7.5, Math.min(7.5, (.5 - at / innerWidth) * 14)).toFixed(2);
   const draw = () => {
     shots.style.transform = `translate3d(${-x}px,0,0)`;
     light(travel ? x / travel : 0);
+    // фото внутри рамки едет чуть медленнее самой рамки
+    photos.forEach(p => { p.firstElementChild.style.translate = drift(p.offsetLeft - x + p.offsetWidth / 2) + '% 0'; });
   };
   const step = () => {
     const to = target();
@@ -49,36 +52,21 @@
   addEventListener('resize', measure);
   addEventListener('scroll', wake, { passive: true });
 
-  /* ---------- Цифры: по очереди, от 0 до своего значения ---------- */
-  const COUNT_MS = 1600;
-  const NEXT_MS = 450;
-  const nums = [...about.querySelectorAll('.stat__num')];
-  const show = (el, v) => { el.firstChild.textContent = v + (el.dataset.suffix || ''); };
-  nums.forEach(el => {
+  /* ---------- Цифры: барабаны прокручиваются, как на одометре ---------- */
+  const NEXT_MS = 350;
+  about.querySelectorAll('.stat__num').forEach(el => {
     const full = el.textContent;
-    el.innerHTML = `<span aria-hidden="true"></span><span class="sr">${full}</span>`;
-    show(el, 0);
+    const odo = [...full].map((c, i) => /\d/.test(c)
+      ? `<span class="odo__d"><span class="odo__col" style="--n:${i};--to:${10 + 10 * i + +c}">${Array.from({ length: 11 + 10 * i + +c }, (_, k) => `<span>${k % 10}</span>`).join('')}</span></span>`
+      : `<span>${c}</span>`).join('');
+    el.innerHTML = `<span class="odo" aria-hidden="true">${odo}</span><span class="sr">${full}</span>`;
   });
-  const count = el => {
-    const to = +el.dataset.to;
-    let t0;
-    const tick = now => {
-      t0 ??= now;
-      const p = Math.min(1, (now - t0) / COUNT_MS);
-      show(el, Math.round(to * (1 - (1 - p) ** 3)));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
   let nextAt = 0;
   const startStat = card => {
     const now = performance.now();
     const at = Math.max(now, nextAt);
     nextAt = at + NEXT_MS;
-    setTimeout(() => {
-      card.classList.add('in');
-      count(card.querySelector('.stat__num'));
-    }, at - now);
+    setTimeout(() => card.classList.add('in'), at - now);
   };
 
   /* ---------- Появление: ждём, пока уйдёт прелоадер ---------- */

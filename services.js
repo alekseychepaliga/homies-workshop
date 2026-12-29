@@ -27,6 +27,8 @@
   let total = 0, top = 0, gap = 0, wide = true, s = 0, raf = 0;
   const clamp = v => Math.min(1, Math.max(0, v));
 
+  const drift = at => Math.max(-7.5, Math.min(7.5, (.5 - at / innerWidth) * 14)).toFixed(2);
+
   const draw = () => {
     // какая услуга открыта и на какую долю её уже вытеснили
     let cur = items.length - 1, x = 0, push = 0, left = s;
@@ -50,6 +52,7 @@
       it.line.style.opacity = wait;
       const shift = i === cur ? x : 0;
       it.shots.style.transform = `translate3d(${-shift}px,0,0)`;
+      it.photos.forEach(p => { if (p !== it.order) p.firstElementChild.style.translate = drift(p.offsetLeft - shift + p.offsetWidth / 2) + '% 0'; });
       y += h;
     });
     // уезжая вверх, фото проходят под заголовком: на них он виден белым
