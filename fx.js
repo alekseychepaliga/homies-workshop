@@ -7,7 +7,7 @@
   /* ---------- Рамка-видоискатель ----------
      Четыре уголка сайта едут за курсором и защёлкиваются на том, на что можно нажать. */
   if (mouse) {
-    const TARGETS = '.cta, .price-link, .order, .merch__buy, .shot, .nav a, .foot__nav a, .foot__logo, .logo, .down, .contacts__route, .box:is(a, button), .contact__icon, .compare__handle';
+    const TARGETS = '.cta, .price-link, .order, .merch__buy, .shot, .foot__logo, .contacts__route, .box:is(a, button), .contact__icon, .compare__handle';
     const IDLE = 15; // половина свободной рамки
     const aim = document.createElement('div');
     aim.className = 'aim';
@@ -24,8 +24,8 @@
     const pick = () => {
       const el = document.elementFromPoint(x, y);
       on = el?.closest(TARGETS) ?? null;
-      // у кнопки уже есть свои уголки — вторые поверх не рисуем
-      const own = !!on?.querySelector(':scope > .corner');
+      // в шапке, меню и на стрелке рамки нет; у кнопок со своими уголками вторые поверх не рисуем
+      const own = !!el?.closest('.header, .foot__nav, .down') || !!on?.querySelector(':scope > .corner');
       if (own) on = null;
       aim.classList.toggle('is-own', own);
       aim.classList.toggle('is-locked', !!on);
